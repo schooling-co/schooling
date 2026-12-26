@@ -1,7 +1,7 @@
 // Schooling offline service worker.
 // Opens instantly from the saved copy, then checks the network in the background (stale-while-revalidate).
 // When a newer version is found, the open page is told so it can show an "Update" button.
-const V="schooling-v11";const EXT="schooling-ext";
+const V="schooling-ff8586f1";const EXT="schooling-ext";
 const SHELL=["./index.html","./icon-192.png","./icon-512.png","./apple-touch-icon.png"];
 self.addEventListener("install",e=>{
   const FB=["app","auth","firestore"].map(n=>"https://www.gstatic.com/firebasejs/10.12.2/firebase-"+n+"-compat.js");
@@ -20,10 +20,6 @@ self.addEventListener("fetch",e=>{
     e.respondWith(caches.open(EXT).then(async c=>{const h=await c.match(e.request);if(h)return h;const r=await fetch(e.request);if(r&&(r.ok||r.type==="opaque"))c.put(e.request,r.clone()).catch(()=>{});return r}));return}
   if(e.request.method==="GET"&&u.hostname==="www.gstatic.com"&&u.pathname.indexOf("/firebasejs/")===0){ // Firebase files never change for a given version: keep them on the phone
     e.respondWith(caches.open(EXT).then(async c=>{const h=await c.match(e.request);if(h)return h;const r=await fetch(e.request);if(r&&(r.ok||r.type==="opaque"))c.put(e.request,r.clone()).catch(()=>{});return r}));return}
-  if(e.request.method==="GET"&&u.hostname==="www.gstatic.com"&&u.pathname.indexOf("/firebasejs/")===0){ // versioned Firebase files never change: serve from the saved copy
-    e.respondWith(caches.open(V).then(async c=>{const h=await c.match(u.href);if(h)return h;const r=await fetch(e.request);if(r&&(r.ok||r.type==="opaque"))c.put(u.href,r.clone()).catch(()=>{});return r}));return}
-  if(e.request.method==="GET"&&u.hostname==="www.gstatic.com"&&u.pathname.indexOf("/firebasejs/")===0){ // Firebase files never change for one version: keep them on the phone
-    e.respondWith(caches.open(V).then(async c=>{const h=await c.match(e.request);if(h)return h;try{const r=await fetch(e.request);if(r&&(r.ok||r.type==="opaque"))c.put(e.request,r.clone());return r}catch(x){return Response.error()}}));return}
   if(e.request.method!=="GET"||u.origin!==self.location.origin)return; // external fonts/scripts: normal browser handling
   e.respondWith((async()=>{
     const c=await caches.open(V),k=key(u);
