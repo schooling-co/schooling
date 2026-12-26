@@ -1,24 +1,46 @@
 // Schooling offline service worker.
-// Install: saves the whole app shell so it opens with no internet.
-// Fetch: tries the network first (so updates arrive), falls back to the saved copy when offline.
-const V="schooling-teacher-08d776f1";
-const SHELL=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./apple-touch-icon.png"];
+// Opens instantly from the saved copy, then checks the network in the background (stale-while-revalidate).
+// When a newer version is found, the open page is told so it can show an "Update" button.
+const V="schooling-teacher-ff8586f1";const EXT="schooling-ext";
+const SHELL=["./index.html","./icon-192.png","./icon-512.png","./apple-touch-icon.png"];
 self.addEventListener("install",e=>{
-  e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));
+  const FB=["app","auth","firestore"].map(n=>"https://www.gstatic.com/firebasejs/10.12.2/firebase-"+n+"-compat.js");
+  e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL).then(()=>Promise.all(FB.map(u=>fetch(u,{mode:"cors"}).then(r=>r.ok&&c.put(u,r)).catch(()=>{}))))).then(()=>self.skipWaiting()));
 });
 self.addEventListener("activate",e=>{
-  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!==EXT).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
 });
+const key=u=>new Request(u.origin+u.pathname);
+const textual=r=>/text|javascript|json|xml/.test((r.headers.get("content-type")||""));
+const MK=new Request(self.location.origin+"/__upd");
+function notify(){self.clients.matchAll({type:"window"}).then(cs=>cs.forEach(c=>c.postMessage({t:"upd"})))}
 self.addEventListener("fetch",e=>{
   const u=new URL(e.request.url);
+  if(e.request.method==="GET"&&u.hostname==="cdnjs.cloudflare.com"&&/\/(html2canvas|jspdf)\//.test(u.pathname)){ // PDF libraries: keep after first use
+    e.respondWith(caches.open(EXT).then(async c=>{const h=await c.match(e.request);if(h)return h;const r=await fetch(e.request);if(r&&(r.ok||r.type==="opaque"))c.put(e.request,r.clone()).catch(()=>{});return r}));return}
+  if(e.request.method==="GET"&&u.hostname==="www.gstatic.com"&&u.pathname.indexOf("/firebasejs/")===0){ // Firebase files never change for a given version: keep them on the phone
+    e.respondWith(caches.open(EXT).then(async c=>{const h=await c.match(e.request);if(h)return h;const r=await fetch(e.request);if(r&&(r.ok||r.type==="opaque"))c.put(e.request,r.clone()).catch(()=>{});return r}));return}
   if(e.request.method!=="GET"||u.origin!==self.location.origin)return; // external fonts/scripts: normal browser handling
-  e.respondWith(
-    fetch(e.request).then(r=>{
-      if(r.ok){const copy=r.clone();caches.open(V).then(c=>c.put(e.request,copy))}
+  e.respondWith((async()=>{
+    const c=await caches.open(V),k=key(u);
+    const hit=await c.match(k);
+    if(e.request.mode==="navigate")await c.delete(MK);
+    const old=hit?hit.clone():null;
+    const net=fetch(e.request,{cache:"no-cache"}).then(async r=>{
+      if(r&&r.ok){
+        let changed=false;
+        try{if(old&&textual(r)){const [a,b]=await Promise.all([old.text(),r.clone().text()]);changed=a!==b}}catch(x){}
+        await c.put(k,r.clone());
+        if(changed){await c.put(MK,new Response("1"));notify()}
+      }
       return r;
-    }).catch(()=>caches.match(e.request)
-      .then(m=>m||caches.match(e.request,{ignoreSearch:true}))
-      .then(m=>m||caches.match(new URL("./index.html",e.request.url).href))  // role folder: its own page first
-      .then(m=>m||caches.match("./index.html")))
-  );
+    }).catch(()=>null);
+    if(hit){e.waitUntil(net);if(e.request.mode==="navigate"){const w=await Promise.race([net,new Promise(res=>setTimeout(()=>res(null),1500))]);if(w&&w.ok&&!w.redirected){await c.delete(MK);return w}}return hit}
+    const r=await net;
+    if(r)return r;
+    return (await c.match(new Request(new URL("./index.html",e.request.url).href)))||(await c.match(new Request(new URL("./index.html",self.location.href).href)))||Response.error();
+  })());
+});
+self.addEventListener("message",e=>{
+  if(e.data&&e.data.t==="q"&&e.source)e.waitUntil(caches.open(V).then(c=>c.match(MK)).then(m=>{if(m)e.source.postMessage({t:"upd"})}));
 });

@@ -228,7 +228,7 @@ function urBody(c,subj,term,qs){const pt=PAT(c),LT=["ا","ب","ج","د"],lnx=(h)
    else if(s.k==="essay")h+=row(n,`${q||"&nbsp;"}${lnx().repeat(8)}`);
    else h+=row(n,q||"&nbsp;")});
   return s.k==="tf"?`<table style="width:100%;border-collapse:collapse;margin:6px 0">${h}</table>`:h};
- return `<div class="u" dir="rtl" lang="ur" style="page-break-after:always"><style>.u *{unicode-bidi:normal!important}</style>${pHead(c,subj,term,pt,1)}${pt.sections.map((s,i)=>`<div style="display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 6px;font-weight:700"><span>سوال نمبر ${UD(s.n)}: ${esc(s.t)}</span><span>نمبر = ${UD(s.a*s.m)}</span></div>`+body(s,((qs&&qs[i])||[]).map(x=>x.trim()))).join("")}${imgsHTML()}<div style="text-align:left;margin-top:16px">${stampHTML(90)}</div></div>`}
+ return `<div class="u" dir="rtl" lang="ur" style="page-break-after:always"><style>.u *{unicode-bidi:normal!important}</style>${pHead(c,subj,term,pt,1)}${pt.sections.map((s,i)=>`<div style="display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 6px;font-weight:700"><span>سوال نمبر ${UD(s.n)}: ${esc(s.t)}</span><span>نمبر = ${UD(s.a*s.m)}</span></div>`+body(s,((qs&&qs[i])||[]).map(x=>x.trim()))).join("")}${imgsHTML()}<div style="text-align:left;margin-top:16px"></div></div>`}
 function paperBody0(c,subj,term,qs){if(PL==="ur")return urBody(c,subj,term,qs);const pt=PAT(c),ur=PL==="ur",T=(a,b)=>ur?b:a,H=ur?' dir="rtl" lang="ur"':'',LT=ur?["الف","ب","ج"]:["a","b","c","d"],KT={mcq:"کثیر الانتخابی سوالات (اختیارات کے ساتھ)",mcq0:"کثیر الانتخابی سوالات (بغیر اختیارات)",tf:"درست یا غلط",match:"کالم الف کو کالم ب سے ملائیں",short:"مختصر سوالات (جواب دی گئی لائنوں پر لکھیں)"},
  MK=/(^|\s)[\(\[]?(?:الف|ب|ج|د|[a-dA-D])\s*[\)\]]\s*/g,cl=x=>{x=String(x||"");const m=x.match(MK);if(m&&m.length>=2)x=x.slice(0,x.search(MK));return x.trim()},pf=x=>String(x||"").replace(/^\s*[\(\[]?\s*(?:الف|ب|ج|د|[a-dA-D])\s*[\)\]\.:\-]\s*/,"").trim(),
  ln=n=>'<div style="border-bottom:1px solid #000;height:28px"></div>'.repeat(n),
@@ -236,7 +236,7 @@ function paperBody0(c,subj,term,qs){if(PL==="ur")return urBody(c,subj,term,qs);c
  bd=(s,arr)=>{const R=k=>arr[k]||"";let li="";
   if(s.k==="match"){const n=s.q,P=Array.from({length:n},(_,k)=>R(k).split("|").map(x=>esc(x.trim()))),sh=k=>(k+(n>2?2:0))%n,bx="border:1px solid #000;padding:8px";
    if(ur){const bo="flex:1;border:1.5px solid #000;border-radius:6px;padding:8px",hd="text-align:center;font-weight:700;border-bottom:1.5px solid #000;padding-bottom:4px",it=x=>`<div style="padding:7px 4px;border-bottom:1px dotted #999">${x||"&nbsp;"}</div>`;return `<div style="display:flex;gap:60px;align-items:flex-start;margin:8px 0"><div style="${bo}"><div style="${hd}">کالم الف</div>${P.map(p=>it(p[0])).join("")}</div><div style="${bo}"><div style="${hd}">کالم ب</div>${P.map((p,k)=>it(P[sh(k)][1])).join("")}</div></div>`}
-   return `<table style="width:100%;border-collapse:collapse;margin:6px 0"><tr><th style="${bx}">${T("Column A","کالم الف")}</th>${ur?"":`<th style="${bx};width:70px">Answer</th>`}<th style="${bx}">${T("Column B","کالم ب")}</th></tr>${P.map((p,k)=>`<tr><td style="${bx}">${ur?"":(k+1)+". "}${p[0]||"&nbsp;"}</td>${ur?"":`<td style="${bx}"></td>`}<td style="${bx}">${ur?"":"("+(LT[k]||k+1)+") "}${P[sh(k)][1]||"&nbsp;"}</td></tr>`).join("")}</table>`}
+   return `<table style="width:100%;border-collapse:collapse;margin:6px 0"><tr><th style="${bx};width:42%">${T("Column A","کالم الف")}</th><th style="border:none;width:16%"></th><th style="${bx};width:42%">${T("Column B","کالم ب")}</th></tr>${P.map((p,k)=>`<tr><td style="${bx}">${p[0]||"&nbsp;"}</td><td style="border:none">&nbsp;</td><td style="${bx}">${ur?"":"("+(LT[k]||k+1)+") "}${P[sh(k)][1]||"&nbsp;"}</td></tr>`).join("")}</table>`}
   for(let k=0;k<s.q;k++){const p=R(k).split("|").map(x=>x.trim()),p0=p[0]||"",q=esc(p.shift()||"")||"&nbsp;";
    if(s.k==="mcq")li+=`<li style="margin:8px 0">${q}${p.length?opts(p.map(x=>pf(x)).filter(Boolean).slice(0,4).map(esc)):""}</li>`;
    else if(s.k==="mcq0")li+=`<li style="margin:8px 0">${q}<div style="margin-top:3px">${T("Answer","جواب")}: ____________________</div></li>`;
@@ -245,7 +245,7 @@ function paperBody0(c,subj,term,qs){if(PL==="ur")return urBody(c,subj,term,qs);c
    else if(s.k==="blank")li+=`<li style="margin:10px 0">${esc(cl(p0))||"&nbsp;"}${p0.includes("_")?"":" ______________"}</li>`;
    else li+=`<li style="margin:6px 0">${q}</li>`}
   return (ur?'<ol dir="rtl" style="padding-right:28px;padding-left:0">':"<ol>")+li+"</ol>"};
- return `<div${H} style="page-break-after:always">${pHead(c,subj,term,pt,ur?1:0)}${pt.sections.map((s,i)=>`<h3>${ur?"سوال نمبر "+esc(s.n)+": "+esc(s.t)+" ("+s.a*s.m+")":"Section "+esc(s.n)+": "+esc(s.t)}</h3><p${ur?' style="display:none"':""}><i>${s.a<s.q?(ur?s.q+" میں سے "+s.a+" سوالات حل کریں۔":"Attempt any "+s.a+" of "+s.q+" questions."):T("Attempt all questions.","تمام سوالات حل کریں۔")} ${T("Marks","نمبر")}: ${s.a} x ${s.m} = ${s.a*s.m}</i></p>`+bd(s,(qs&&qs[i])||[])).join("")}${imgsHTML()}<div style="text-align:right;margin-top:16px">${stampHTML(90)}</div></div>`}
+ return `<div${H} style="page-break-after:always">${pHead(c,subj,term,pt,ur?1:0)}${pt.sections.map((s,i)=>`<h3>${ur?"سوال نمبر "+esc(s.n)+": "+esc(s.t)+" ("+s.a*s.m+")":"Section "+esc(s.n)+": "+esc(s.t)}</h3><p${ur?' style="display:none"':""}><i>${s.a<s.q?(ur?s.q+" میں سے "+s.a+" سوالات حل کریں۔":"Attempt any "+s.a+" of "+s.q+" questions."):T("Attempt all questions.","تمام سوالات حل کریں۔")} ${T("Marks","نمبر")}: ${s.a} x ${s.m} = ${s.a*s.m}</i></p>`+bd(s,(qs&&qs[i])||[])).join("")}${imgsHTML()}<div style="text-align:right;margin-top:16px"></div></div>`}
 
 const KPK={"9|Physics":"Physical Quantities and Measurement,Kinematics,Dynamics,Turning Effect of Forces,Gravitation,Work and Energy,Properties of Matter,Thermal Properties of Matter,Transfer of Heat",
 "10|Physics":"Simple Harmonic Motion and Waves,Sound,Geometrical Optics,Electrostatics,Current Electricity,Electromagnetism,Basic Electronics,Information and Communication Technology,Atomic and Nuclear Physics",
@@ -311,8 +311,20 @@ function setTSub(id,v){if(!isAd())return;const all=S.settings.sub17.concat(S.set
 const HD=()=>Object.assign({logo:1,name:1,father:1,roll:1,cls:1,sec:1,date:1},S.settings.hdr||{});
 function setHdr(k,v){S.settings.hdr=Object.assign(HD(),{[k]:v?1:0});commit(false)}
 function pickLogo(f){if(!f||!isAd())return;const png=/png|webp|gif|svg/i.test(f.type||""),r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const z=160,c=document.createElement("canvas");c.width=c.height=z;const x=c.getContext("2d");if(!png){x.fillStyle="#fff";x.fillRect(0,0,z,z)}const k=Math.min(z/im.width,z/im.height),w=im.width*k,h=im.height*k;x.drawImage(im,(z-w)/2,(z-h)/2,w,h);S.settings.logo=png?c.toDataURL("image/png"):c.toDataURL("image/jpeg",.85);commit()};im.src=r.result};r.readAsDataURL(f)}
-function pHead(c,subj,term,pt,ur){const o=HD(),L=(a,b)=>ur?b:a,u="____________",rows=[o.name&&L("Name","نام")+": "+u+u,o.father&&L("Father","والد کا نام")+": "+u,o.roll&&L("Roll no","رول نمبر")+": ______",o.cls&&L("Class","جماعت")+": "+c,o.sec&&L("Section","سیکشن")+": "+(sec==="all"?"____":(ur?({A:"الف",B:"ب",C:"ج",D:"د"})[sec]||sec:sec)),o.date&&L("Date","تاریخ")+": ________"].filter(Boolean).join(" &nbsp; ");
- return `<div style="text-align:center;border-bottom:2px solid #000;padding-bottom:6px">${o.logo&&S.settings.logo?`<img src="${esc(S.settings.logo)}" style="width:60px;height:60px;border-radius:50%;object-fit:cover"><br>`:""}<h2 style="margin:0">${esc(S.settings.school)}</h2>${S.settings.phone?esc(S.settings.phone)+"<br>":""}<b>${ur?(UR.tm[term]||esc(term)):esc(term)}, ${esc(S.settings.year)}</b><br>${ur?(UR.sub[subj]||esc(subj)):esc(subj)}</div><p>${L("Time allowed","وقت")}: ${ur?esc(pt.time).replace(/(\d+)\s*h/i,"$1 گھنٹہ").replace(/(\d+)\s*m/i,"$1 منٹ"):esc(pt.time)} &nbsp; ${L("Total marks","کل نمبر")}: ${totalM(pt)}<br>${rows}</p>`}
+function setSchoolUr(v){S.settings.schoolUr=String(v).trim().slice(0,80);commit(false)}
+function pHead(c,subj,term,pt,ur){const o=HD(),L=(a,b)=>ur?b:a,u="____________",rows=[o.name&&L("Name","نام")+": "+u+u,o.father&&L("Father","والد کا نام")+": "+u,o.roll&&L("Roll no","رول نمبر")+": ______",o.sec&&L("Section","سیکشن")+": "+(sec==="all"?"____":(ur?({A:"الف",B:"ب",C:"ج",D:"د"})[sec]||sec:sec)),o.date&&L("Date","تاریخ")+": ________"].filter(Boolean).join(" &nbsp; ");
+ const F=ur?"font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif;line-height:2.2;font-size:17px;":"";
+ const logo=o.logo&&S.settings.logo?`<img src="${esc(S.settings.logo)}" alt="logo" style="width:70px;height:70px;border-radius:50%;object-fit:cover">`:"";
+ const phone=S.settings.phone?esc(S.settings.phone)+"<br>":"";
+ const yr=esc(S.settings.year);
+ const subjTxt=ur?(UR.sub[subj]||esc(subj)):esc(subj);
+ const clsSubj=`<b>${esc(c)} — ${subjTxt}</b>`;
+ const schoolName=ur?esc(S.settings.schoolUr||S.settings.school):esc(S.settings.school);
+ const termTxt=ur?(UR.tm[term]||esc(term)):esc(term);
+ const head=ur
+  ?`<table style="width:100%;table-layout:fixed;border-collapse:collapse;border-bottom:2px solid #000;${F}"><tr><td style="padding:0 0 6px;vertical-align:middle;text-align:right"><h2 style="margin:0;font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif;font-weight:700;font-size:36px;line-height:1.7;white-space:normal">${schoolName}</h2>${phone}${termTxt}، ${yr}<br>${clsSubj}</td><td style="width:80px;padding:0 0 6px;vertical-align:middle;text-align:right">${logo}</td></tr></table>`
+  :`<table style="width:100%;table-layout:fixed;border-collapse:collapse;border-bottom:2px solid #000"><tr><td style="width:80px;padding:0 0 6px;vertical-align:middle;text-align:left">${logo}</td><td style="padding:0 0 6px;vertical-align:middle;text-align:left"><h2 style="margin:0;font-size:32px;line-height:1.2;font-weight:800;white-space:normal">${schoolName}</h2>${phone}<b>${termTxt}, ${yr}</b><br>${clsSubj}</td></tr></table>`;
+ return `${head}<p dir="${ur?"rtl":"ltr"}" style="${F}">${L("Time allowed","وقت")}: ${ur?esc(pt.time).replace(/(\d+)\s*h/i,"$1 گھنٹہ").replace(/(\d+)\s*m/i,"$1 منٹ"):esc(pt.time)} &nbsp; ${L("Total marks","کل نمبر")}: ${totalM(pt)}<br>${rows}</p>`}
 function ocr(f,cb){const msg=$("scanmsg");if(!f)return;if(msg)msg.textContent="Reading the photo... please wait";
  const go=()=>Tesseract.recognize(f,PL==="ur"?"urd":"eng").then(r=>{if(msg)msg.textContent="Done. Check the text and fix if needed.";cb(r.data.text||"")}).catch(()=>{if(msg)msg.textContent="The photo could not be read. Take a clear photo in good light."});
  if(window.Tesseract)return go();const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";s.onload=go;s.onerror=()=>{if(msg)msg.textContent="Internet is needed for scanning. Turn it on and try again."};document.head.appendChild(s)}
@@ -320,7 +332,7 @@ function scanPaper(f){if(!can("pp"))return;ocr(f,t=>{const ls=t.split("\n").map(
 function scanGuide(key,ch,f){if(!can("pp"))return;ocr(f,t=>{const g=S.guide[key]||{};setGuide(key,ch,((g[ch]||"")+"\n"+t.trim()).trim());render()})}
 const camBtn=(fn,l)=>`<label class="ghost" style="display:inline-block;cursor:pointer;padding:10px 14px;border:2px solid var(--line);border-radius:12px;margin:6px 0"> ${l}<input type="file" accept="image/*" capture="environment" style="display:none" onchange="${fn}"></label>`;
 function hdrCard(){if(!can("pp"))return"";const o=HD(),ck=(k,l)=>`<label style="display:inline-block;margin:4px 10px 4px 0"><input type="checkbox" ${o[k]?"checked":""} onchange="setHdr('${k}',this.checked)"> ${l}</label>`;
- return `<div class="card"><div class="name">Paper header &amp; scan</div><p class="stat">Show on the paper:</p>${ck("logo","Logo")}${ck("name","Student name")}${ck("father","Father")}${ck("roll","Roll no")}${ck("cls","Class")}${ck("sec","Section")}${ck("date","Date")}<br>${isAd()?camBtn("pickLogo(this.files[0])","School logo"):""}${S.settings.logo?"<img src='"+S.settings.logo+"' alt='logo' style='width:40px;height:40px;border-radius:50%;vertical-align:middle'>":""}<br>${isAd()?`<p class="stat" style="margin-top:8px">School stamp (appears on papers and receipts):</p>${camBtn("pickStamp(this.files[0])","Stamp photo")}${upBtn("pickStamp(this.files[0])","Upload PNG")}${S.settings.stamp?stampHTML(50)+`<button class="ghost" onclick="delStamp()">Remove stamp</button>`:""}<br>`:""}${camBtn("scanPaper(this.files[0])","Scan handwritten paper (camera)")}${upBtn("scanPaper(this.files[0])","Scan from gallery")}<p class="stat" style="margin-top:8px">Or put your own paper photo directly on the school template (without scanning):</p>${camBtn("addPaperImg(this.files[0])","Add photo from camera")}${upBtn("addPaperImg(this.files[0])","Add photo from gallery")}${PIMG.length?`<span class="stat">${PIMG.length} photo(s) </span><button class="ghost" onclick="PIMG=[];render()">Remove</button>`:""}<p class="ok" id="scanmsg" role="status"></p><p class="stat">Scan needs internet. Handwriting is sometimes misread, so please check every question.</p></div>`}
+ return `<div class="card"><div class="name">Paper header &amp; scan</div><p class="stat">Show on the paper:</p>${ck("logo","Logo")}${ck("name","Student name")}${ck("father","Father")}${ck("roll","Roll no")}${ck("cls","Class")}${ck("sec","Section")}${ck("date","Date")}<br>${isAd()?camBtn("pickLogo(this.files[0])","School logo"):""}${S.settings.logo?"<img src='"+S.settings.logo+"' alt='logo' style='width:40px;height:40px;border-radius:50%;vertical-align:middle'>":""}<br>${isAd()?`<label class="stat" for="schUr">School name in Urdu (Urdu paper ke liye)</label><input id="schUr" value="${esc(S.settings.schoolUr||"")}" placeholder="مثلاً: النور پبلک سکول" style="margin:4px 0 8px" onchange="setSchoolUr(this.value)"><br>`:""}${isAd()?`<p class="stat" style="margin-top:8px">School stamp (appears on papers and receipts):</p>${camBtn("pickStamp(this.files[0])","Stamp photo")}${upBtn("pickStamp(this.files[0])","Upload PNG")}${S.settings.stamp?stampHTML(50)+`<button class="ghost" onclick="delStamp()">Remove stamp</button>`:""}<br>`:""}${camBtn("scanPaper(this.files[0])","Scan handwritten paper (camera)")}${upBtn("scanPaper(this.files[0])","Scan from gallery")}<p class="stat" style="margin-top:8px">Or put your own paper photo directly on the school template (without scanning):</p>${camBtn("addPaperImg(this.files[0])","Add photo from camera")}${upBtn("addPaperImg(this.files[0])","Add photo from gallery")}${PIMG.length?`<span class="stat">${PIMG.length} photo(s) </span><button class="ghost" onclick="PIMG=[];render()">Remove</button>`:""}<p class="ok" id="scanmsg" role="status"></p><p class="stat">Scan needs internet. Handwriting is sometimes misread, so please check every question.</p></div>`}
 
 const stampHTML=(w=70)=>S.settings.stamp?`<img src="${esc(S.settings.stamp)}" alt="stamp" style="width:${w}px;height:auto;vertical-align:middle">`:"";
 function pickStamp(f){if(!f||!isAd())return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=260,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);S.settings.stamp=c.toDataURL("image/png");commit()};im.src=r.result};r.readAsDataURL(f)}
@@ -520,15 +532,18 @@ async function onUser(u){if(u&&u.isAnonymous)return;fbU=u;if(isOwner()){if(!wind
    fast=true;hideGate();me={role:"t",admin:true};link("a");cls=1;tab="hm";away=false;render();cstat(" Loading latest data...")}
  }catch(e){fast=false}}
  await licLoad(u);
- try{const rr=await rsP;if(rr.e)throw rr.e;const r=rr.r;if(r){cloud=JSON.parse(r.str);lastCloud=r.str;lastN=r.n;curRev=r.rev}else{curRev=0;lastCloud="";lastN=0}}catch(e){if(e&&e.fatal){gate(e.message);return}net=false}
+ try{const rr=await rsP;if(rr.e)throw rr.e;const r=rr.r;if(r){cloud=JSON.parse(r.str);lastCloud=r.str;lastN=r.n;curRev=r.rev}else{curRev=0;lastCloud="";lastN=0}}catch(e){if(e&&e.fatal){gate(e.message);return}net=false;window.__rdErr=e}
  if(net){try{localStorage.setItem("cb_last",String(Date.now()))}catch(e){}}else{const lo=+(lsGet("cb_last")||0);if(lo&&Date.now()-lo>72*3600e3){gate("No internet for 3 days. Turn on the internet and log in again.");return}}
  let loc=null,real=prev===id;if(fast){loc={S,PH,u:fastU};real=true}else if(prev===id)loc={S,PH,u:S.__u||0};else{try{if(prev){localStorage.setItem("cb2@"+prev,cpl())}const r=lsGet("cb2@"+id);if(r){loc=JSON.parse(r);real=true}else if(!lsGet("cbhad"))loc={S,PH,u:S.__u||1}}catch(e){}}
- if(!net&&!real){gate("Could not load the school data from the server. Check the internet and log in again.");return}
+ if(!net&&!real){gate("Could not load the school data from the server. Check the internet and log in again."+(window.__rdErr?" Reason: "+String(window.__rdErr.code||window.__rdErr.message||window.__rdErr).slice(0,140)+(/permission/i.test(String(window.__rdErr.code||window.__rdErr.message))?" (the school licence may be expired, or the Firestore rules do not allow this account)":""):""));return}
  if(fast){if(cloud&&cloud.S&&(cloud.u||0)>fastU){if(chg===chg0){S=norm(cloud.S);PH=cloud.PH||{}}else{const b=JSON.parse(fastBase);S=norm(m3(b.S||{},S,cloud.S));PH=m3(b.PH||{},PH,cloud.PH||{});S.__u=Math.max(S.__u||0,cloud.S.__u||0,Date.now());dirty=true;fixMerged()}adopted=true}else if(net)dirty=true}
  else if(cloud&&(!loc||(cloud.u||0)>(loc.u||0))){S=norm(cloud.S);PH=cloud.PH||{}}else if(loc){S=norm(loc.S);PH=loc.PH||{};if(net)dirty=true}else{freshS();dirty=true}
  try{localStorage.setItem("cbuid",id);localStorage.setItem("cbhad","1")}catch(e){}saveLocal();if(!licOK()){paywall();cstat("A plan is required");return}hideGate();if(isOwner()){setSup(true);me={role:"t",admin:true,sup:true};cls=1;tab="sa";render();cstat(" Super admin: "+acctShow(u.email))}else{if(fast){if(adopted)remoteApplied("Latest school data loaded")}else{if(PG==="school"){me={role:"t",admin:true};link("a");cls=1;tab="hm";away=false}else me=null;render()}cstat(net?" Account: "+acctShow(u.email):" Offline: work is saved locally")}if(net&&!isOwner())watchCloud(id);if(net&&dirty){lastCloud=lastCloud;push()}if(window.pubSoon)pubSoon();if(window.pullReq)setTimeout(pullReq,3000);if(window.pullWrites)setTimeout(window.pullWrites,4000)}
+/* Login page contact: put your email here */
+const CONTACT={email:"balohum8@gmail.com"};
+function contactBox(){const m=(CONTACT.email||"").trim();if(!m)return `<p class="stat" style="text-align:center">Logins are created by the admin only. Contact the admin for a new login.</p>`;return `<div class="cbx"><div class="stat" style="text-align:center">Contact us</div><div class="cbr"><a class="ghost" href="mailto:${esc(m)}">${esc(m)}</a></div></div>`}
 function gate(msg){if(PG==="teacher"||PG==="parent"){if(!S.settings)S=norm(JSON.parse(JSON.stringify(DEF)));hideGate();if(!me)render();return}let g=$("gate");if(!g){g=document.createElement("div");g.id="gate";g.style.cssText="position:fixed;inset:0;z-index:200;background:var(--bg,#fff);color:var(--ink,#111);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto";document.body.appendChild(g)}
- g.innerHTML=`<div style="max-width:380px;width:100%"><div style="display:flex;gap:6px;margin-bottom:10px"></div>${PG==="super"?superBox(msg):`<div class="card" style="width:100%"><div class="name" style="font-size:1.3rem"> ${esc((S.settings||{}).school||"Schooling")}</div><p class="stat">Sign in to the school account. Your full data is backed up in this account and can be restored on any phone.</p><input id="ge" type="text" inputmode="email" placeholder="School email or mobile number" autocomplete="username" style="margin:6px 0"><input id="gp" type="password" placeholder="Password (at least 6)" autocomplete="current-password" style="margin:6px 0"><button class="btn" style="width:100%;margin:6px 0" onclick="gAuth(0)">Login</button><p class="stat" style="text-align:center">Logins are created by the admin only. Contact the admin for a new login.</p>${FBCFG?"":`<button class="ghost" style="width:100%;margin-top:6px" onclick="localStorage.removeItem('cbfbcfg');location.reload()"> Testing: bina cloud ke kholein (admin / 1234)</button>`}<p class="err" id="gm" role="alert">${msg||""}</p></div>`}</div></div>`}
+ g.innerHTML=`<div style="max-width:380px;width:100%"><div style="display:flex;gap:6px;margin-bottom:10px"></div>${PG==="super"?superBox(msg):`<div class="card" style="width:100%"><img class="gl" src="icon-192.png" alt="" width="68" height="68"><div class="name" style="font-size:1.3rem"> ${esc((S.settings||{}).school||"Schooling")}</div><input id="ge" type="text" inputmode="email" placeholder="School email or mobile number" autocomplete="username" style="margin:6px 0"><input id="gp" type="password" placeholder="Password (at least 6)" autocomplete="current-password" style="margin:6px 0" onkeydown="if(event.key==='Enter')gAuth(0)"><button class="btn" style="width:100%;margin:6px 0" onclick="gAuth(0)">Login</button>${contactBox()}${FBCFG?"":`<button class="ghost" style="width:100%;margin-top:6px" onclick="localStorage.removeItem('cbfbcfg');location.reload()"> Testing: bina cloud ke kholein (admin / 1234)</button>`}<p class="err" id="gm" role="alert">${msg||""}</p></div>`}</div></div>`}
 const PG=(new URLSearchParams(location.search).get("p")||(location.pathname.match(/\/(school|teacher|parent|super)(?:\/(?:index\.html)?)?$/)||[])[1]||"school").toLowerCase();
 let gTab="sch";function gTabSet(k){gTab=k;gate("")}
 function superBox(msg){return `<div class="card" style="width:100%"><div class="name" style="font-size:1.3rem"> Super admin login</div><p class="stat">Super admin Firebase email and password. This login is separate from the school login.</p><input id="sue" type="email" inputmode="email" placeholder="Super admin email" autocomplete="username" style="margin:6px 0"><input id="sup_pw" type="password" placeholder="Password" autocomplete="current-password" style="margin:6px 0" onkeydown="if(event.key==='Enter')superLogin()"><button class="btn" style="width:100%;margin:6px 0" onclick="superLogin()">Super admin login</button><p class="err" id="gm" role="alert">${msg||""}</p></div>`}
@@ -538,7 +553,7 @@ async function superLogin(){const m=$("gm"),e=acctId(($("sue")||{}).value),p=($(
 function hideGate(){const g=$("gate");if(g)g.remove()}
 const gErr=e=>({"auth/invalid-credential":"Wrong email or password.","auth/wrong-password":"Wrong password.","auth/user-not-found":"Account not found.","auth/email-already-in-use":"This email already exists. Please log in.","auth/weak-password":"Password must be at least 6 characters.","auth/invalid-email":"Enter a valid email or mobile number.","auth/network-request-failed":"No internet connection."}[e.code]||("Problem: "+(e.code||e.message)));
 const acctId=v=>{v=(v||"").trim();if(v.includes("@"))return v;const d=v.replace(/\D/g,"");return d.length>=7?d+"@phone.schooling.app":v},acctShow=e=>String(e||"").replace("@phone.schooling.app","");
-async function gAuth(nw){if(nw){$("gm").textContent="Only the admin can create a new account.";return}const e=acctId($("ge").value),p=$("gp").value,m=$("gm");m.textContent="Please wait...";try{nw?await fbAuth.createUserWithEmailAndPassword(e,p):await fbAuth.signInWithEmailAndPassword(e,p);logLogin("school")}catch(x){m.textContent=gErr(x)}}
+async function gAuth(nw){if(nw){$("gm").textContent="Only the admin can create a new account.";return}const e=acctId($("ge").value),p=$("gp").value,m=$("gm");if(!e||!p){m.textContent="Enter email and password.";return}if(gAuth.b)return;gAuth.b=1;m.textContent="Signing in...";try{if(!fbAuth&&!await fbBoot()){m.textContent="Check the internet.";return}await fbAuth.signInWithEmailAndPassword(e,p);logLogin("school")}catch(x){m.textContent=gErr(x)}finally{gAuth.b=0}}
 async function gReset(){const e=acctId($("ge").value),m=$("gm");if(!e){m.textContent="Enter your email first.";return}if(e.endsWith("@phone.schooling.app")){m.textContent="Password reset by email does not work for mobile number accounts. Create an account with email or contact the admin.";return}try{await fbAuth.sendPasswordResetEmail(e);m.textContent="Reset link sent to your email."}catch(x){m.textContent=gErr(x)}}
 async function acctStart(){if(!cloudOn())return;gate("Checking account...");if(!await fbBoot()){const id=lsGet("cbuid");if(id){hideGate();cstat(" Offline: work is saved locally");return}gate("The first login needs internet.");return}
  try{await fbAuth.setPersistence(firebase.auth.Auth.Persistence.SESSION)}catch(e){}
@@ -656,7 +671,7 @@ async function shrinkTo(f,max,q,maxKB){let u=await shrink(f,max,q),n=0;while(u.l
 let PIMG=[];
 async function addPaperImg(f){if(!f||!can("pp"))return;if(PIMG.length>=4){alert("Maximum 4 photos.");return}try{f=await cropFile(f,0);if(!f)return;PIMG.push(await shrinkTo(f,1000,.7,130));render()}catch(e){alert("Could not open the photo.")}}
 /* photo lagi ho to paper ka template (sawal/sections) hat jata hai: sirf header + photo + stamp */
-function paperBody(c,subj,term,qs){if(PIMG&&PIMG.length){const ur=PL==="ur";return `<div${ur?' dir="rtl" lang="ur"':''} style="page-break-after:always">${pHead(c,subj,term,PAT(c),ur?1:0)}${imgsHTML()}<div style="text-align:${ur?"left":"right"};margin-top:16px">${stampHTML(90)}</div></div>`}return paperBody0(c,subj,term,qs)}
+function paperBody(c,subj,term,qs){if(PIMG&&PIMG.length){const ur=PL==="ur";return `<div${ur?' dir="rtl" lang="ur"':''} style="page-break-after:always">${pHead(c,subj,term,PAT(c),ur?1:0)}${imgsHTML()}<div style="text-align:${ur?"left":"right"};margin-top:16px"></div></div>`}return paperBody0(c,subj,term,qs)}
 const imgsHTML=()=>PIMG.map(s=>`<div style="margin:10px 0;text-align:center"><img src="${s}" style="max-width:100%"></div>`).join("");
 const whoAmI=()=>me.admin?{k:"admin",n:"Admin"}:me.role==="t"?{k:"t"+me.tid,n:(S.teachers.find(t=>t.id===me.tid)||{}).name||"Teacher"}:{k:"s"+me.sid,n:((stu(me.sid)||{}).name||"Student")+" (family)"};
 const gcid=(k,t)=>"g"+[...(k+t)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
@@ -1041,7 +1056,7 @@ function msView(){const t=me.role==="t";if(t&&!(stu(thread)&&inMy(thread)))threa
  `<div class="card">${S.msgs.filter(m=>m.sid===sid).map(m=>`<div class="msg ${m.from==="t"?"t":"p"}"><div class="stat" style="color:inherit;opacity:.8">${m.from==="t"?"Teacher":"Family"}</div>${esc(m.text)}</div>`).join("")||`<span class="stat">No messages yet. Say hello below.</span>`}</div>
  ${me.role!=="t"&&!S.settings.allowMsg?'<p class="sub">Messaging is turned off by the school.</p>':`<div class="add"><input id="mtext" placeholder="Write a message" aria-label="Message" onkeydown="if(event.key==='Enter')send()"><button class="btn" onclick="send()">Send</button></div>`}`}
 function stEdit(){$("sub").textContent="Search a student";stKind="e";
- return stBox()+`<div class="add"><input id="newname" placeholder="Student name" aria-label="Student name"><input id="newfee" type="number" min="0" placeholder="Fee" style="max-width:90px" aria-label="Total fee"><button class="btn" onclick="addStudent()">Add</button></div><div class="gsel" id="gsel"><span class="stat">Gender:</span><button type="button" class="pick ${window._ng==='M'?'on':''}" onclick="setNG('M')"> Male</button><button type="button" class="pick ${window._ng==='F'?'on':''}" onclick="setNG('F')"> Female</button></div><div class="card" style="margin:8px 0 12px"><div class="name">Student details</div><label class="stat" for="newfather" style="margin-top:8px">Father's name</label><input id="newfather" placeholder="Father's name" aria-label="Father name"><label class="stat" for="newphone" style="margin-top:8px">Contact number</label><input id="newphone" type="tel" inputmode="tel" placeholder="Contact number" aria-label="Contact number"><label class="stat" for="newaddr" style="margin-top:8px">Home address</label><input id="newaddr" placeholder="Home address" aria-label="Home address"><label class="stat" for="newdob" style="margin-top:8px">Date of birth</label><input id="newdob" type="date" aria-label="Date of birth"><label class="stat" for="newadm" style="margin-top:8px">Admission date</label><input id="newadm" type="date" value="${today}" aria-label="Admission date"><p class="stat" style="margin:10px 0 0"> Registration number and the 8-digit login code are created automatically.</p></div>`+
+ return stBox()+`<div class="add"><input id="newname" placeholder="Student name" aria-label="Student name"><input id="newfee" type="number" min="0" placeholder="Fee" style="max-width:90px" aria-label="Total fee"><button class="btn" onclick="addStudent()">Add</button></div><div class="gsel" id="gsel"><span class="stat">Gender:</span><button type="button" class="pick ${window._ng==='M'?'on':''}" onclick="setNG('M')"> Male</button><button type="button" class="pick ${window._ng==='F'?'on':''}" onclick="setNG('F')"> Female</button></div><div class="card" style="margin:8px 0 12px"><div class="name">Student details</div><label class="stat" for="newfather" style="margin-top:8px">Father's name</label><input id="newfather" placeholder="Father's name" aria-label="Father name"><label class="stat" for="newphone" style="margin-top:8px">Contact number</label><input id="newphone" type="tel" inputmode="tel" placeholder="Contact number" aria-label="Contact number"><label class="stat" for="newaddr" style="margin-top:8px">Home address</label><input id="newaddr" placeholder="Home address" aria-label="Home address"><label class="stat" for="newdob" style="margin-top:8px">Date of birth</label><input id="newdob" type="date" aria-label="Date of birth"><label class="stat" for="newadm" style="margin-top:8px">Admission date</label><input id="newadm" type="date" value="${today}" aria-label="Admission date"><p class="stat" style="margin:10px 0 0"> Registration number and the 8-digit login code are created automatically.</p></div><div class="card" style="margin:8px 0 12px"><div class="name">More details (optional)</div><label class="stat" for="newmother" style="margin-top:8px">Mother's name</label><input id="newmother" placeholder="Mother's name" aria-label="Mother name"><label class="stat" for="newroll" style="margin-top:8px">Roll no (optional)</label><input id="newroll" inputmode="numeric" placeholder="Automatic if empty" aria-label="Roll number"><label class="stat" for="newblood" style="margin-top:8px">Blood group</label><select id="newblood" aria-label="Blood group"><option value="">Not set</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select><label class="stat" for="newbform" style="margin-top:8px">B-Form / CNIC</label><input id="newbform" placeholder="12345-1234567-1" aria-label="B-Form or CNIC"><label class="stat" for="newrel" style="margin-top:8px">Religion</label><select id="newrel" aria-label="Religion"><option value="">Not set</option><option>Islam</option><option>Christianity</option><option>Hinduism</option><option>Sikhism</option><option>Other</option></select><label class="stat" for="newemail" style="margin-top:8px">Email</label><input id="newemail" type="email" placeholder="parent@example.com" aria-label="Email"><label class="stat" for="newprev" style="margin-top:8px">Previous school</label><input id="newprev" placeholder="Previous school" aria-label="Previous school"></div>`+
  `<details class="card"><summary class="name">Add many students</summary><p class="stat">One per line: name, fee, father, phone, address</p><textarea id="bulk" rows="4" aria-label="Students list" style="width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--card);color:var(--ink)"></textarea><button class="btn" style="width:100%;margin-top:8px" onclick="addBulk()">Add to ${cn(cls)}</button></details>
  <button class="btn" onclick="csv()" style="width:100%">Download class report (CSV)</button>`}
 window.__ttV=v=>{window.__ttAll=!!v;render()};window.__ttD=d=>{window.__ttDay=d;render()};
@@ -1056,7 +1071,7 @@ function ttAllView(){$("sub").textContent="All classes timetable";const ds=days(
  const body=tm.map(t=>`<tr><td style="${th};position:sticky;left:0;background:var(--card);font-weight:600">${esc(t)}</td>${cl.map(c=>{const s=E.filter(x=>+x.cls===c&&x.time===t).map(x=>esc(x.subj));return `<td style="${tdS}">${s.length?s.join(" / "):"<span class=\"sub\">-</span>"}</td>`}).join("")}</tr>`).join("");
  return tg+chips+`<div class="card" style="padding:8px"><div class="name" style="margin:4px 6px 8px">${d}</div><div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table style="border-collapse:collapse;width:100%;font-size:.9rem">${head}${body}</table></div></div>`}
 function ttView(){const t=me.role==="t",c=t?cls:(stu(me.sid)||{}).cls;if(t&&window.__ttAll)return ttAllView();$("sub").textContent=cn(c)+" weekly timetable";
- const form=can("tt")?`<div class="card"><div class="add" style="margin-bottom:8px"><select id="tday" aria-label="Day"><option value="*">All week (${days().join(", ")})</option>${days().includes("Fri")?`<option value="*F">All week except Fri</option>`:""}${days().map(d=>`<option>${d}</option>`).join("")}</select><input id="ttime" placeholder="8:00-8:40" aria-label="Time"></div><select id="tsubj" aria-label="Subject" style="margin-bottom:8px">${SB(c).filter(subOK).map(k=>`<option>${esc(k)}</option>`).join("")}</select><button class="btn" style="width:100%" onclick="addTT()">Add period</button></div>`:"";
+ const form=can("tt")?`<div class="card"><div class="add" style="margin-bottom:8px"><select id="tday" aria-label="Day"><option value="*">All week (${days()[0]}\u2013${days()[days().length-1]})</option>${days().includes("Fri")?`<option value="*F">All week except Fri</option>`:""}${days().map(d=>`<option>${d}</option>`).join("")}</select><input id="ttime" placeholder="8:00-8:40" aria-label="Time"></div><select id="tsubj" aria-label="Subject" style="margin-bottom:8px">${SB(c).filter(subOK).map(k=>`<option>${esc(k)}</option>`).join("")}</select><button class="btn" style="width:100%" onclick="addTT()">Add period</button></div>`:"";
  const rows=days().map(d=>{const p=S.timetable.filter(x=>x.cls==c&&x.day===d).sort((a,b)=>a.time.localeCompare(b.time));return p.length?`<div class="card"><div class="name">${d}</div>${p.map(x=>window.__ttEd===x.id&&can("tt")?`<div class="card" style="margin:6px 0"><input id="tet_${x.id}" value="${esc(x.time)}" aria-label="Time" style="margin-bottom:6px"><select id="tes_${x.id}" aria-label="Subject" style="margin-bottom:6px">${[...new Set([...SB(c).filter(subOK),x.subj])].map(k=>`<option ${k===x.subj?"selected":""}>${esc(k)}</option>`).join("")}</select><label class="stat" style="display:block;margin-bottom:6px"><input type="checkbox" id="tea_${x.id}"> Apply this change to all days</label><button class="btn" onclick="saveTT('${x.id}')">Save</button> <button class="ghost" onclick="cancelTT()">Cancel</button></div>`:`<div class="row" style="padding:4px 0"><span>${esc(x.time)}</span><span>${esc(x.subj)}</span>${can("tt")?`<span><button class="ghost" onclick="editTT('${x.id}')">Edit</button> <button class="ghost" onclick="delTT('${x.id}')">Delete</button></span>`:""}</div>`).join("")}</div>`:""}).join("");
  const tg=t?`<div class="add" style="margin-bottom:8px"><button class="btn" onclick="__ttV(0)">My class</button><button class="ghost" onclick="__ttV(1)">All classes (table)</button></div>`:"";return tg+form+(rows||'<p class="sub">No periods added yet.</p>')}
 
@@ -2462,6 +2477,21 @@ function bkAgo(){let t=0;try{t=+localStorage.getItem(BK_KEY)||0}catch(e){}return
   try{const b=$("bkat");if(b){const t=bkAgo();b.textContent=t?"Last backup: "+new Date(t).toLocaleString():"No backup taken yet. Take a backup first."}}catch(e){}
   if(!warned&&me&&me.admin&&!me.sup){warned=true;const t=bkAgo();if(!t||Date.now()-t>7*864e5)setTimeout(()=>window.bkNote&&bkNote("No backup for 7 days. Go to Settings > Download backup."),800)}
   return o};
+})();
+/* auto backup before the licence ends: from 2 days before the end date, one backup file per day (phone and PC) */
+(function(){
+const AK="autobk_ts",IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function endAt(){try{const u=+(lic&&lic.until)||0,t=+(lic&&lic._tr)||0;return u>Date.now()?u:(t>Date.now()?t:0)}catch(e){return 0}}
+function lastAuto(){try{return+localStorage.getItem(AK)||0}catch(e){return 0}}
+function banner(txt){let b=document.getElementById("autobkb");if(!b){b=document.createElement("div");b.id="autobkb";b.style.cssText="position:fixed;left:12px;right:12px;bottom:14px;z-index:99999;background:#111827;color:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:600 14px/1.4 system-ui,sans-serif;display:flex;gap:10px;align-items:center;flex-wrap:wrap";document.body.appendChild(b)}
+ b.innerHTML="";const t=document.createElement("span");t.style.flex="1 1 180px";t.textContent=txt;const y=document.createElement("button");y.textContent="Save backup now";y.style.cssText="border:0;border-radius:999px;padding:10px 16px;background:#22c55e;color:#fff;font-weight:700";y.onclick=function(){try{window.doBackup();localStorage.setItem(AK,String(Date.now()))}catch(e){}b.remove()};const x=document.createElement("button");x.textContent="Later";x.style.cssText="border:0;border-radius:999px;padding:10px 14px;background:#374151;color:#fff";x.onclick=function(){b.remove()};b.append(t,y,x)}
+function check(){try{if(!me||!me.admin||me.sup||typeof window.doBackup!=="function")return;const e=endAt();if(!e)return;const days=Math.ceil((e-Date.now())/864e5);if(days>2)return;
+ if(Date.now()-lastAuto()<20*36e5)return;
+ const msg="Your licence ends "+(days<=0?"today":"in "+days+" day"+(days>1?"s":""))+". Save a backup of all school data now.";
+ if(IOS){banner(msg);return}
+ window.doBackup();localStorage.setItem(AK,String(Date.now()));try{window.bkNote&&bkNote("Automatic backup saved. "+msg)}catch(x){}
+}catch(x){}}
+setTimeout(check,4000);setInterval(check,6e5);
 })();
 })();
 
@@ -6073,7 +6103,89 @@ window.busyWrap=wrap;
 function all(){Object.getOwnPropertyNames(window).forEach(function(n){try{if(!/^(on|webkit|_)/.test(n))wrap(n)}catch(e){}})}
 if(document.readyState==="complete")setTimeout(all,0);else window.addEventListener("load",function(){setTimeout(all,0)});
 })();
-</script><script id="pdfdl">
+</script><script id="admform">
+/* After adding a student: Admission form + Fee receipt form, with Print / PDF and Download */
+(function(){
+var CSS='@page{size:A4;margin:9mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif}.pg{width:190mm;min-height:277mm;margin:0 auto;padding:5mm 8mm;border:.35mm solid #333;border-radius:3mm;page-break-after:always;position:relative}.pg:last-child{page-break-after:auto}.hd{display:flex;gap:4mm;align-items:center;border-bottom:.7mm solid var(--ac);padding-bottom:3mm}.hd img.lg{width:20mm;height:20mm;border-radius:50%;object-fit:cover}.hd .nm{flex:1;text-align:center}.hd h1{margin:0;font-size:22px;color:var(--ac);line-height:1.15}.hd p{margin:1px 0 0;font-size:11px;color:#444}.ph{width:27mm;height:32mm;border:.35mm solid #333;display:flex;align-items:center;justify-content:center;text-align:center;font-size:9px;color:#777;overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover}.tt{text-align:center;margin:2.5mm 0 2mm}.tt b{display:inline-block;font-size:15px;letter-spacing:1.5px;border:.4mm solid var(--ac);color:var(--ac);padding:1.5mm 8mm;border-radius:6mm}.meta{display:flex;justify-content:space-between;font-size:12px;margin-bottom:3mm}.g{display:grid;grid-template-columns:1fr 1fr;gap:2.2mm 6mm}.g.f1{grid-template-columns:1fr}.g.c3{grid-template-columns:1fr 1fr 1fr;gap:2.2mm 4mm}.fl small{display:block;font-size:9px;color:#666;text-transform:uppercase;letter-spacing:.4px}.fl div{border-bottom:.25mm solid #333;min-height:5.6mm;padding:.8mm 1mm 0;font-size:13px;font-weight:700}.sec{margin:3.5mm 0 2mm;font-size:11px;font-weight:800;letter-spacing:1px;color:var(--ac);border-bottom:.2mm dashed #999;padding-bottom:1mm}.dc{font-size:10.5px;line-height:1.5;color:#222;margin-top:3.5mm}.sg{display:flex;justify-content:space-between;gap:6mm;position:absolute;left:8mm;right:8mm;bottom:8mm}.sg span{flex:1;text-align:center;border-top:.3mm solid #333;padding-top:1mm;font-size:10px}.rc{border:.35mm solid #333;border-radius:2mm;padding:3mm 4mm;height:124mm;display:flex;flex-direction:column;justify-content:space-between}.rc+.cut{height:8mm;border-bottom:.35mm dashed #777;margin-bottom:6mm}.rt{width:100%;border-collapse:collapse;font-size:12.5px}.rt td,.rt th{border:.2mm solid #888;padding:1.4mm 2mm}.rt th{background:#eee;font-size:11px;text-align:left}.rt .r{text-align:right}.rt tr.t td{font-weight:800;background:#f3f4f6}.rg{display:flex;justify-content:space-between;font-size:10px;padding-top:6mm}.rg span{border-top:.25mm solid #333;padding-top:.6mm;min-width:48mm;text-align:center}';
+function g(){return (typeof S!=="undefined"&&S.settings)||{}}
+function rcOpt(){try{return RC()}catch(e){return{}}}
+function ac(){return rcOpt().color||"#1e2a78"}
+function head(sub){var o=rcOpt(),st=g(),nm=o.name||st.school||"School",lg=(o.logo!==0&&st.logo)?'<img class="lg" src="'+st.logo+'">':"",ph=st.phone?'<p>Tel: '+esc(st.phone)+'</p>':"";return '<div class="hd">'+lg+'<div class="nm"><h1>'+esc(nm)+'</h1>'+ph+'</div>'+(sub||"")+'</div>'}
+function fl(l,v){return '<div class="fl"><small>'+l+'</small><div>'+(v?esc(v):"&nbsp;")+'</div></div>'}
+function fdate(d){if(!d)return"";var p=String(d).slice(0,10).split("-");return p.length===3?p[2]+"-"+p[1]+"-"+p[0]:String(d)}
+function photo(s){var d="";try{d=PH["s_"+s.id]||PH["st_"+s.id]||""}catch(e){}return '<div class="ph">'+(d?'<img src="'+d+'">':'Paste<br>photo here')+'</div>'}
+function monthly(s){var m=0;try{m=_cfOf(s.cls)}catch(e){}return m>0?m:((s.fee&&s.fee.total)||0)}
+function admPage(s){var A=s.af||{},c=cur(),st=g(),adm=s.adm||(typeof today!=="undefined"?today:""),yr=st.year||st.session||"";
+ return '<div class="pg" style="--ac:'+ac()+'">'+head(photo(s))+'<div class="tt"><b>ADMISSION FORM</b></div><div class="meta"><span>Registration No: <b>'+esc(String(s.user||s.roll||"-").toUpperCase())+'</b></span><span>Date of admission: <b>'+esc(fdate(adm))+'</b></span></div>'
+ +'<div class="sec">STUDENT DETAILS</div><div class="g c3">'+fl("Student full name",s.name)+fl("Gender",s.g==="M"?"Male":s.g==="F"?"Female":"")+fl("Date of birth",fdate(s.dob))+fl("B-Form / CNIC no",A.bf)+fl("Class &amp; section",cn(s.cls)+" - "+(s.sec||"A"))+fl("Roll number",s.roll)+fl("Previous school",A.prev)+fl("Reason for leaving",A.why)+fl("Religion",A.rel)+fl("Nationality",A.nat)+fl("Mother tongue",A.mt)+fl("Previous class passed",A.pcls)+fl("Previous result / %",A.pres)+fl("Leaving certificate no",A.lcn)+fl("Leaving certificate date",fdate(A.lcd))+fl("Special needs / disability",A.sn)+fl("Transport / route",A.tr)+'</div>'
+ +'<div class="sec">PARENT / GUARDIAN DETAILS</div><div class="g c3">'+fl("Father / guardian name",s.father)+fl("Phone / WhatsApp",s.phone)+fl("Father CNIC no",A.fcnic)+fl("Occupation",A.occ)+fl("Mother name",A.mother)+fl("Siblings in this school",A.sib)+fl("Guardian relation (if not father)",A.grel)+fl("Alternate phone",A.alt)+'</div><div class="g f1" style="margin-top:2.2mm">'+fl("Home address",s.addr)+'</div>'
+ +'<div class="sec">EMERGENCY &amp; HEALTH</div><div class="g">'+fl("Emergency contact name",A.en)+fl("Emergency phone",A.ep)+fl("Blood group",A.bg)+fl("Allergies / medical notes",A.al)+'</div>'
+ +'<div class="sec">FEE DETAILS</div><div class="g">'+fl("Monthly fee",monthly(s)?c+" "+monthly(s):"")+fl("Admission fee",A.adf?c+" "+A.adf:"")+'</div>'
+ +'<div class="dc">I confirm that the information given above is correct. I will follow the rules of the school and pay the fee on time.</div>'
+ +'<div class="sg"><span>Parent / Guardian signature</span><span>Admission in-charge</span><span>Principal / Stamp</span></div></div>'}
+function copy(s,tag,no,D){var A=s.af||{},c=cur(),o=rcOpt(),heads=[];try{heads=window.heads?window.heads():[]}catch(e){}var m=monthly(s),rows=['<tr><td>Monthly fee</td><td class="r">'+(m?esc(c)+" "+m:"")+'</td></tr>'];
+ var N=function(v){return Math.max(0,+v||0)},tot=N(m)+N(A.adf)+N(A.ann)+N(A.uni),rec=N(A.rec);[["Admission fee",A.adf],["Annual charges",A.ann],["Uniform / books",A.uni]].forEach(function(h){rows.push('<tr><td>'+h[0]+'</td><td class="r">'+(N(h[1])?esc(c)+" "+N(h[1]):"&nbsp;")+'</td></tr>')});rows.push('<tr><td><b>Total fee</b></td><td class="r"><b>'+(tot?esc(c)+" "+tot:"&nbsp;")+'</b></td></tr>');
+ return '<div class="rc" style="--ac:'+ac()+'">'+head('<div style="text-align:right;font-size:11px">FEE RECEIPT<br><b>'+tag+'</b><br>Receipt No <b>'+esc(no)+'</b><br>Date <b>'+esc(fdate(D))+'</b></div>')
+ +'<div class="g" style="margin:3mm 0">'+fl("Student",s.name)+fl("Father",s.father)+fl("Class",cn(s.cls)+" - "+(s.sec||"A"))+fl("Roll / ID",(s.roll||"-")+" / "+(s.user||"-"))+'</div>'
+ +'<table class="rt"><tr><th>Fee for</th><th class="r" style="width:40mm">Amount</th></tr>'+rows.join("")+'<tr class="t"><td>Total received</td><td class="r">'+esc(c)+' '+(rec?rec:"")+'</td></tr><tr><td>Remaining balance</td><td class="r">'+(tot&&A.rec!==undefined&&A.rec!==""?esc(c)+" "+Math.max(0,tot-rec):"&nbsp;")+'</td></tr></table>'
+ +'<div style="font-size:11px;color:#555">'+esc(o.note||"Thank you. Please keep this receipt safe.")+'</div><div class="rg"><span>Parent / Depositor</span><span>Received by / Stamp</span></div></div>'}
+function rcptPage(s){var no=String(1000+((S.students||[]).indexOf(s)))+"-1",D=(typeof today!=="undefined"?today:"");return '<div class="pg" style="--ac:'+ac()+';padding:0;border:0;min-height:0">'+copy(s,"STUDENT COPY",no,D)+'<div class="cut"></div>'+copy(s,"SCHOOL COPY",no,D)+'</div>'}
+function wrap(t,pages){return '<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>'+esc(t)+'</title><style>'+CSS+'</style><body>'+pages+'</body>'}
+function nm(s){return String(s.name||"student").replace(/[^\w]+/g,"-").toLowerCase()}
+window.admOpen=function(id,w){var s=(S.students||[]).find(function(x){return x.id===id});if(!s)return;var q=document.getElementById("admq");if(q)q.remove();
+ if(w==="adm")showDoc(wrap("Admission form "+s.name,admPage(s)),"admission-form-"+nm(s)+".html");
+ else if(w==="fee")showDoc(wrap("Fee receipt form "+s.name,rcptPage(s)),"fee-receipt-form-"+nm(s)+".html");
+ else showDoc(wrap("Admission and fee forms "+s.name,admPage(s)+rcptPage(s)),"admission-and-fee-forms-"+nm(s)+".html")};
+window.admPrompt=function(s){var q=document.getElementById("admq");if(q)q.remove();q=document.createElement("div");q.id="admq";var A=s.af||{},c=cur();
+ q.style.cssText="position:fixed;inset:0;z-index:99990;background:rgba(15,23,42,.55);overflow:auto;-webkit-overflow-scrolling:touch;padding:14px";
+ function f(id,l,v,t,ph){return '<label class="stat" for="af_'+id+'" style="display:block;margin-top:8px">'+l+'</label><input id="af_'+id+'" type="'+(t||"text")+'" value="'+esc(v==null?"":v)+'" placeholder="'+esc(ph||"")+'" autocomplete="off" style="margin:2px 0 0;width:100%">'}
+ q.innerHTML='<div class="card" style="max-width:460px;margin:0 auto 24px"><div class="name">Fill details: '+esc(s.name)+'</div><p class="stat" style="margin:4px 0 6px">'+esc(cn(s.cls))+'-'+esc(s.sec||"A")+' · Fill what you know. Empty boxes stay blank on the form for handwriting.</p>'
+ +'<div class="sec" style="font-weight:800;margin-top:12px">Student</div>'
+ +'<label class="stat" style="display:block;margin-top:8px" for="af_g">Gender</label><select id="af_g" style="width:100%"><option value="">-</option><option value="M"'+(s.g==="M"?" selected":"")+'>Male</option><option value="F"'+(s.g==="F"?" selected":"")+'>Female</option></select>'
+ +f("reg","Registration number (leave blank = automatic)","",'text',"Automatic: "+String(s.user||"").toUpperCase())+f("dob","Date of birth",s.dob,"date")+f("adm","Date of admission",s.adm||(typeof today!=="undefined"?today:""),"date")+f("bf","B-Form / CNIC no",A.bf)+f("prev","Previous school",A.prev)+f("why","Reason for leaving previous school",A.why)+f("rel","Religion",A.rel)+f("nat","Nationality",A.nat)+f("mt","Mother tongue",A.mt)+f("pcls","Previous class passed",A.pcls)+f("pres","Previous result / percentage",A.pres)+f("lcn","Leaving certificate no",A.lcn)+f("lcd","Leaving certificate date",A.lcd,"date")+f("sn","Special needs / disability (if any)",A.sn)+f("tr","Transport / route",A.tr)
+ +'<div class="sec" style="font-weight:800;margin-top:14px">Parent / guardian</div>'
+ +f("father","Father / guardian name",s.father)+f("phone","Phone / WhatsApp",s.phone,"tel")+f("fcnic","Father CNIC no",A.fcnic)+f("occ","Occupation",A.occ)+f("grel","Guardian relation (if not father)",A.grel)+f("alt","Alternate phone",A.alt,"tel")+f("mother","Mother name",A.mother)+f("sib","Siblings in this school (names)",A.sib)+f("addr","Home address",s.addr)
+ +'<div class="sec" style="font-weight:800;margin-top:14px">Emergency and health</div>'
+ +f("en","Emergency contact name",A.en)+f("ep","Emergency phone",A.ep,"tel")+f("bg","Blood group",A.bg)+f("al","Allergies / medical notes",A.al)
+ +'<div class="sec" style="font-weight:800;margin-top:14px">Fee ('+esc(c)+')</div><p class="stat" style="margin:2px 0">Monthly fee: <b>'+(monthly(s)?esc(c)+" "+monthly(s):"not set")+'</b></p>'
+ +f("adf","Admission fee",A.adf,"number")+f("ann","Annual charges",A.ann,"number")+f("uni","Uniform / books",A.uni,"number")+f("rec","Amount received now",A.rec,"number")
+ +'<div style="display:grid;gap:8px;margin-top:16px"><button class="btn" onclick="admMake(\''+s.id+'\',\'adm\')">Create admission form</button><button class="btn" onclick="admMake(\''+s.id+'\',\'fee\')">Create fee receipt form</button><button class="ghost" onclick="admMake(\''+s.id+'\',\'both\')">Create both forms</button><button class="ghost" onclick="admMake(\''+s.id+'\',\'\')">Save only</button><button class="ghost" onclick="document.getElementById(\'admq\').remove()">Skip</button></div></div>';
+ document.body.appendChild(q);q.scrollTop=0};
+window.admMake=function(id,w){var s=(S.students||[]).find(function(x){return x.id===id});if(!s)return;var v=function(k){var e=document.getElementById("af_"+k);return e?String(e.value).trim():""};
+ s.g=v("g")||s.g;s.dob=v("dob").slice(0,10);s.adm=v("adm").slice(0,10);s.father=v("father").slice(0,80);s.phone=(typeof cleanPh==="function"?cleanPh(v("phone")):v("phone"));s.addr=v("addr").slice(0,160);
+ var rg=v("reg").toLowerCase().replace(/\s+/g,"");if(rg&&rg!==String(s.user||"").toLowerCase()){var all=(S.students||[]).concat(S.teachers||[]);if(rg.length<3||rg==="admin"||all.some(function(x){return x!==s&&String(x.user||"").toLowerCase()===rg})){alert("Registration number must be at least 3 characters and not used by anyone else. Leave it blank to get an automatic number.");return}s.user=rg;s.cu=1}
+ s.af={mt:v("mt"),pcls:v("pcls"),pres:v("pres"),lcn:v("lcn"),lcd:v("lcd").slice(0,10),sn:v("sn"),tr:v("tr"),grel:v("grel"),alt:v("alt"),rel:v("rel"),nat:v("nat"),mother:v("mother"),sib:v("sib"),bf:v("bf"),prev:v("prev"),why:v("why"),fcnic:v("fcnic"),occ:v("occ"),en:v("en"),ep:v("ep"),bg:v("bg"),al:v("al"),adf:v("adf"),ann:v("ann"),uni:v("uni"),rec:v("rec")};
+ try{commit(false)}catch(e){}
+ if(!w){var q=document.getElementById("admq");if(q)q.remove();try{toast("Details saved")}catch(e){}return}
+ admOpen(id,w)};
+var a0=window.addStudent;if(typeof a0!=="function")return;
+window.addStudent=function(){var n0=(S.students||[]).length;var r=a0.apply(this,arguments);try{if((S.students||[]).length>n0){var s=S.students[S.students.length-1];setTimeout(function(){admPrompt(s)},250)}}catch(e){}return r};
+})();
+</script>
+<script id="authwd">
+/* If "Signing in..." lasts more than 12 s, show the real reason instead of waiting forever */
+(function(){
+var g=window.gAuth;if(typeof g!=="function")return;
+window.gAuth=function(){
+ var r=g.apply(this,arguments),t=setTimeout(async function(){
+  var m=document.getElementById("gm");if(!m||m.textContent.indexOf("Signing in")<0)return;
+  var why="";
+  try{var k=(typeof fbCfg==="function"&&fbCfg()||{}).apiKey;
+   var c=new AbortController(),to=setTimeout(function(){c.abort()},8000);
+   var x=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+encodeURIComponent(k),{method:"POST",headers:{"Content-Type":"application/json"},body:"{}",signal:c.signal});clearTimeout(to);
+   var j={};try{j=await x.json()}catch(e){}
+   var mm=(j.error&&j.error.message)||"";
+   if(x.status===403||/REFERRER|BLOCKED|API_KEY/i.test(mm))why="Blocked: this web address is not allowed for the Firebase API key ("+(mm||x.status)+"). Add this site in Google Cloud > Credentials > Browser key.";
+   else if(/INVALID_API_KEY|API key not valid/i.test(mm))why="The Firebase API key is not valid.";
+   else why="Google is reachable ("+(mm||x.status)+"), but sign-in is slow or stuck. Close the app, open it again and retry.";
+  }catch(e){why="Cannot reach Google sign-in servers. Check the internet, or this network/browser is blocking it ("+(e&&e.name||"error")+")."}
+  m.textContent=why;try{g.b=0;window.gAuth.b=0}catch(e){}
+ },12000);
+ Promise.resolve(r).then(function(){clearTimeout(t)},function(){clearTimeout(t)});
+ return r};
+})();
+</script>
+<script id="pdfdl">
 /* "Download PDF": builds a real PDF when the internet is available (libraries load once, then stay saved). Offline: falls back to the old file download. */
 (function(){
 var L1="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",L2="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
@@ -6128,15 +6240,7 @@ window.showDoc=function(html,name){
  return r};
 })();
 </script>
-<style id="lgreen">button[onclick="signin()"],button[onclick="gAuth(0)"],button[onclick="supIn()"],button[onclick="ownerSignIn()"]{background:linear-gradient(135deg,#22c55e,#16a34a)!important;color:#fff!important;border:0!important;border-radius:999px!important;box-shadow:0 6px 16px rgba(34,197,94,.35)!important}</style>
 <style id="btnpro">
-.btn{border-radius:999px!important;min-height:48px;padding:0 24px!important;font-weight:700!important;font-size:.98rem!important;letter-spacing:.01em;color:#fff!important;border:0!important;background:linear-gradient(135deg,var(--g1),var(--g2))!important;box-shadow:0 6px 16px color-mix(in srgb,var(--g1) 38%,transparent),inset 0 1px 0 rgba(255,255,255,.4)!important;transition:transform .12s,filter .12s,box-shadow .12s;-webkit-tap-highlight-color:transparent}
-.btn:active{transform:scale(.97);filter:brightness(.95)}
-.btn:disabled,.btn[disabled]{opacity:.55;filter:grayscale(.25);box-shadow:none!important}
-.ghost{border:1.5px solid var(--line)!important;border-radius:999px!important;background:var(--card)!important;color:var(--ink)!important;min-height:42px;padding:0 18px!important;font-weight:600!important;font-size:.93rem!important;box-shadow:0 1px 3px rgba(20,30,50,.07)!important;transition:transform .12s,background .12s;-webkit-tap-highlight-color:transparent}
-.ghost:active{transform:scale(.97);background:var(--bg)!important}
-.ghost:disabled,.ghost[disabled]{opacity:.5}
-#gate .card{border-radius:28px;padding:24px 20px;box-shadow:0 14px 40px rgba(20,30,50,.12)}
 /* readable + fitted text */
 :root{--mut:#4b5563}
 .stat,label,small{color:var(--mut)}
@@ -6148,6 +6252,15 @@ select{font-size:.95rem!important;padding-left:16px!important;padding-right:36px
 input,textarea{font-size:1rem!important}
 summary{padding-top:4px;padding-bottom:4px}
 #dmb{width:38px;height:38px;padding:0!important;display:flex;align-items:center;justify-content:center;font-size:1.1rem!important;bottom:calc(env(safe-area-inset-bottom,0px) + 92px)!important;opacity:.9}
+.cbx{margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}.cbn{text-align:center;font-weight:700;margin:2px 0 8px}.cbr{display:flex;gap:8px;flex-wrap:wrap}.cbr a{flex:1 1 100%;word-break:break-all;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+
+.btn{border-radius:999px!important;min-height:48px;padding:0 24px!important;font-weight:700!important;font-size:.98rem!important;letter-spacing:.01em;color:#fff!important;border:0!important;background:linear-gradient(135deg,var(--g1),var(--g2))!important;box-shadow:0 6px 16px color-mix(in srgb,var(--g1) 38%,transparent),inset 0 1px 0 rgba(255,255,255,.4)!important;transition:transform .12s,filter .12s,box-shadow .12s;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.97);filter:brightness(.95)}
+.btn:disabled,.btn[disabled]{opacity:.55;filter:grayscale(.25);box-shadow:none!important}
+.ghost{border:1.5px solid var(--line)!important;border-radius:999px!important;background:var(--card)!important;color:var(--ink)!important;min-height:42px;padding:0 18px!important;font-weight:600!important;font-size:.93rem!important;box-shadow:0 1px 3px rgba(20,30,50,.07)!important;transition:transform .12s,background .12s;-webkit-tap-highlight-color:transparent}
+.ghost:active{transform:scale(.97);background:var(--bg)!important}
+.ghost:disabled,.ghost[disabled]{opacity:.5}
+#gate .card{border-radius:28px;padding:24px 20px;box-shadow:0 14px 40px rgba(20,30,50,.12)}
 #gate .gl{display:block;width:68px;height:68px;border-radius:20px;margin:0 auto 12px;box-shadow:0 8px 22px rgba(20,30,50,.18)}
 #gate .name{text-align:center}
 #gate input{min-height:48px}
@@ -6179,6 +6292,254 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 document.addEventListener("keydown",function(e){if(e.key==="Enter"&&scope()&&scope().contains(e.target)){tried=1;clear()}},true);
 ["focusin","pointerdown","input"].forEach(function(ev){document.addEventListener(ev,function(e){var s=scope();if(s&&e.target&&e.target.matches&&e.target.matches("input,select,textarea")&&s.contains(e.target))clear()},true)});
 sched();
+})();</script>
+<script id="addmorejs">(function(){var a1=window.addStudent;if(typeof a1!=="function")return;window.addStudent=function(){var g=function(i){var e=document.getElementById(i);return e?String(e.value).trim():""};var x={mother:g("newmother"),blood:g("newblood"),bform:g("newbform"),rel:g("newrel"),prev:g("newprev")};var em=g("newemail");if(em&&em.indexOf("@")>0)x.email=em;var rl=g("newroll");var before=S.students.length;a1.apply(this,arguments);if(S.students.length>before){var s=S.students[S.students.length-1];Object.keys(x).forEach(function(k){if(x[k])s[k]=x[k]});if(rl&&/^\d{1,4}$/.test(rl)&&!S.students.some(function(y){return y!==s&&+y.cls===+s.cls&&(y.sec||"A")===(s.sec||"A")&&String(y.roll)===rl})){s.roll=rl}['newmother','newroll','newblood','newbform','newrel','newemail','newprev'].forEach(function(id){var e=document.getElementById(id);if(e)e.value=''});try{commit()}catch(e){}}}})();</script>
+<script id="editmorejs">(function(){
+var de=window.detailsEd,ss=window.setStu;
+if(typeof de==="function"){window.detailsEd=function(s){
+  var base=de.apply(this,arguments),id=s.id;
+  var f=function(l,k,ex){return '<label class="stat" for="sx_'+id+'_'+k+'">'+l+'</label><input id="sx_'+id+'_'+k+'" value="'+esc(s[k]||"")+'" '+(ex||"")+' style="margin:2px 0 8px" onchange="setStu(\''+id+'\',\''+k+'\',this.value)">'};
+  var sel=function(l,k,opts){return '<label class="stat" for="sx_'+id+'_'+k+'">'+l+'</label><select id="sx_'+id+'_'+k+'" style="margin:2px 0 8px" onchange="setStu(\''+id+'\',\''+k+'\',this.value)">'+opts.map(function(o){return '<option'+((s[k]||"")===o?' selected':'')+'>'+esc(o)+'</option>'}).join("")+'</select>'};
+  var gen='<div class="stat" style="margin:2px 0 4px">Gender</div><div style="display:flex;gap:8px;margin-bottom:8px"><button type="button" class="pick'+(s.g==="M"?" on":"")+'" onclick="setG(\''+id+'\',\'M\')">Male</button><button type="button" class="pick'+(s.g==="F"?" on":"")+'" onclick="setG(\''+id+'\',\'F\')">Female</button></div>';
+  var more='<details style="width:100%"><summary class="stat" style="cursor:pointer">Name, gender and other details</summary>'
+    +f("Student name","name")+gen+f("Mother's name","mother")
+    +sel("Blood group","blood",["","A+","A-","B+","B-","AB+","AB-","O+","O-"])
+    +f("B-Form / CNIC","bform")
+    +sel("Religion","rel",["","Islam","Christianity","Hinduism","Sikhism","Other"])
+    +f("Email","email",'type="email"')+f("Previous school","prev")+'</details>';
+  return base+more;
+};}
+if(typeof ss==="function"){window.setStu=function(id,k,v){
+  if(k==="name"&&!String(v).trim()){try{toast("Naam khali nahi ho sakta",2500)}catch(e){}return}
+  if(k==="email"&&String(v).trim()&&String(v).indexOf("@")<1){try{toast("Email mein @ hona chahiye",2500)}catch(e){}return}
+  return ss.apply(this,arguments)};}
+})();</script>
+<script id="importjs">(function(){
+var SYN={name:"name studentname student fullname nameofstudent childname",father:"father fathername fathersname guardian guardianname parent parentname",mother:"mother mothername mothersname",phone:"phone mobile contact contactno phoneno mobileno mobilenumber phonenumber contactnumber whatsapp cell",addr:"address addr homeaddress residence",cls:"class classname grade std standard",sec:"section sec",roll:"roll rollno rollnumber",g:"gender sex",dob:"dob dateofbirth birthdate birthday",adm:"admission admissiondate dateofadmission doa",blood:"bloodgroup blood",fee:"fee fees totalfee monthlyfee",bform:"bform bformno cnic bformcnic",rel:"religion",email:"email emailaddress",prev:"previousschool lastschool"};
+var MAP={};Object.keys(SYN).forEach(function(k){SYN[k].split(" ").forEach(function(a){MAP[a]=k})});
+var DEFPOS=["name","fee","father","phone","addr"];
+var ISO=/^\d{4}-\d\d-\d\d$/;
+function K(s){return String(s==null?"":s).toLowerCase().replace(/[^a-z0-9]/g,"")}
+function parse(t){
+  t=String(t).replace(/^\uFEFF/,"");var first=t.split(/\r?\n/)[0]||"";
+  var d=first.indexOf("\t")>=0?"\t":(first.split(";").length>first.split(",").length?";":",");
+  var rows=[],r=[],c="",q=false;
+  for(var i=0;i<t.length;i++){var ch=t.charAt(i);
+    if(q){if(ch=='"'){if(t.charAt(i+1)=='"'){c+='"';i++}else q=false}else c+=ch}
+    else if(ch=='"'&&!c)q=true;
+    else if(ch===d){r.push(c);c=""}
+    else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t.charAt(i+1)==="\n")i++;r.push(c);rows.push(r);r=[];c=""}
+    else c+=ch}
+  if(c!==""||r.length){r.push(c);rows.push(r)}
+  return rows.filter(function(x){return x.some(function(v){return String(v).trim()})});
+}
+function iso(y,m,dd){y=+y;m=+m;dd=+dd;if(y<100)y+=y>40?1900:2000;if(m>12&&dd<=12){var t=m;m=dd;dd=t}
+  if(m<1||m>12||dd<1||dd>31||y<1900||y>2100)return "";return y+"-"+("0"+m).slice(-2)+"-"+("0"+dd).slice(-2)}
+function toDate(v){
+  if(v==null||v==="")return "";
+  if(Object.prototype.toString.call(v)==="[object Date]"){var q=new Date(+v+432e5);return iso(q.getFullYear(),q.getMonth()+1,q.getDate())}
+  if(typeof v==="number"){if(v>1&&v<80000){var dt=new Date(Math.round((v-25569)*864e5));return iso(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate())}return ""}
+  var s=String(v).trim(),m;
+  if(/^\d{5}$/.test(s)&&+s>1&&+s<80000){var dt2=new Date(Math.round((+s-25569)*864e5));return iso(dt2.getUTCFullYear(),dt2.getUTCMonth()+1,dt2.getUTCDate())}
+  if(m=s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/))return iso(m[1],m[2],m[3]);
+  if(m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/))return iso(m[3],m[2],m[1]);
+  return "";
+}
+function toClass(v,def){var s=String(v==null?"":v).trim().toLowerCase();if(!s)return def;
+  if(/play/.test(s))return -3;if(/nurs/.test(s))return -2;if(/^kg|kinder/.test(s))return -1;if(/prep/.test(s))return 0;
+  var m=s.match(/\d+/);if(m)return(+m[0]>=1&&+m[0]<=10)?+m[0]:null;
+  var W={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};for(var k in W)if(s.indexOf(k)>=0)return W[k];return null}
+function toGender(v){var s=K(v);return/^(m|male|boy|ladka)$/.test(s)?"M":/^(f|female|girl|ladki)$/.test(s)?"F":""}
+function toPhone(v){var s=String(v==null?"":v).trim().replace(/\.0+$/,"");if(/^3\d{9}$/.test(s))s="0"+s;return cleanPh(s)}
+function txt(v,n){return String(v==null?"":v).replace(/[\r\n]+/g," ").trim().slice(0,n||80)}
+function build(tbl){
+  var hdr=tbl[0].map(function(x){return MAP[K(x)]||""}),hasH=hdr.indexOf("name")>=0;
+  var cols=hasH?hdr:DEFPOS,body=hasH?tbl.slice(1):tbl,out=[];
+  body.forEach(function(r,j){var o={n:j+(hasH?2:1)};cols.forEach(function(k,i){if(k&&r[i]!=null&&String(r[i]).trim()!=="")o[k]=r[i]});if(o.name)out.push(o)});
+  return {rows:out,hdr:hasH};
+}
+function prep(res){
+  var curCls=+cls||1,curSec=(sec&&sec!=="all")?sec:"A",forced=null;
+  try{var _t=me.role==="t"&&!me.admin&&S.teachers.find(function(x){return x.id===me.tid});if(_t&&_t.fm){forced={cls:+_t.fm,sec:_t.fs||curSec}}}catch(e){}
+  return res.rows.map(function(o){
+    var r={n:o.n,name:txt(o.name,120),father:txt(o.father),mother:txt(o.mother),phone:toPhone(o.phone),addr:txt(o.addr,160),
+      blood:txt(o.blood,6),bform:txt(o.bform,30),rel:txt(o.rel,30),email:txt(o.email,80),prev:txt(o.prev,80),roll:txt(o.roll,10),
+      g:toGender(o.g),dob:toDate(o.dob),adm:toDate(o.adm),fee:+String(o.fee==null?"":o.fee).replace(/[^\d.]/g,"")||0,err:"",warn:"",dup:false};
+    var c=forced?forced.cls:toClass(o.cls,curCls);
+    if(c===null){r.err="Class samajh nahi aayi";c=curCls}
+    r.cls=c;
+    var sv=String(o.sec||"").trim().toUpperCase().charAt(0);
+    r.sec=forced?forced.sec:(/[A-D]/.test(sv)?sv:curSec);
+    if(String(o.dob||"").trim()&&!r.dob)r.warn="DOB samajh nahi aayi, khali chhod di";
+    if(r.email&&r.email.indexOf("@")<1){r.warn=r.warn||"Email ghalat tha, khali chhod diya";r.email=""}
+    r.dup=S.students.some(function(s){return String(s.name).trim().toLowerCase()===r.name.toLowerCase()&&String(s.father||"").trim().toLowerCase()===r.father.toLowerCase()&&+s.cls===+c});
+    return r;
+  });
+}
+function showPreview(rows){
+  var box=document.getElementById("impPrev");if(!box)return;
+  window._impRows=rows;
+  if(!rows.length){box.innerHTML='<div class="stat">Koi student nahi mila. Pehli row mein heading (Name, Father, Class...) likhein.</div>';return}
+  var ok=rows.filter(function(r){return!r.err}).length,skipErr=rows.length-ok,dup=rows.filter(function(r){return!r.err&&r.dup}).length;
+  var tr=rows.slice(0,10).map(function(r){return'<tr><td>'+(r.err?'❌':r.dup?'↺':r.warn?'⚠':'✅')+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.father)+'</td><td>'+esc(cn(r.cls))+'-'+esc(r.sec)+'</td><td>'+esc(r.g==="M"?"Male":r.g==="F"?"Female":"")+'</td><td>'+esc(r.dob)+'</td><td>'+esc(r.adm)+'</td><td>'+esc(r.phone)+'</td></tr>'}).join("");
+  var notes=rows.filter(function(r){return r.err||r.warn}).slice(0,5).map(function(r){return'<div class="stat">Row '+r.n+' ('+esc(r.name)+'): '+esc(r.err||r.warn)+'</div>'}).join("");
+  box.innerHTML='<div class="stat" style="margin:8px 0"><b>'+rows.length+'</b> students mile · <b>'+ok+'</b> add honge'+(dup?' · <b>'+dup+'</b> pehle se maujood (skip)':'')+(skipErr?' · <b>'+skipErr+'</b> mein masla (skip)':'')+'</div>'
+    +'<div style="overflow-x:auto"><table style="width:100%;font-size:12px;border-collapse:collapse"><tr><th></th><th>Name</th><th>Father</th><th>Class</th><th>Gender</th><th>DOB</th><th>Admission</th><th>Phone</th></tr>'+tr+'</table></div>'+notes
+    +'<label class="stat" style="display:block;margin:8px 0"><input type="checkbox" id="impDup"> Pehle se maujood students bhi add karein</label>'
+    +(ok?'<button class="btn" style="width:100%" onclick="impGo()">✅ '+ok+' students add karein</button>':'');
+}
+function loadXlsx(){return new Promise(function(res,rej){if(window.XLSX)return res();var s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";s.onload=res;s.onerror=function(){rej(new Error("xlsx"))};document.head.appendChild(s)})}
+window.impFile=function(f){if(!f)return;var n=f.name.toLowerCase(),rd=new FileReader();
+  if(/\.(xlsx|xls|xlsm|ods)$/.test(n)){
+    var box=document.getElementById("impPrev");if(box)box.innerHTML='<div class="stat">Excel file padh raha hoon...</div>';
+    loadXlsx().then(function(){rd.onload=function(){try{var wb=XLSX.read(rd.result,{type:"array",cellDates:true}),ws=wb.Sheets[wb.SheetNames[0]];
+        var tbl=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:""});showPreview(prep(build(tbl)))}catch(e){if(box)box.innerHTML='<div class="stat">Ye Excel file nahi khuli. Cells copy karke paste karein, ya CSV save karein.</div>'}};rd.readAsArrayBuffer(f)})
+    .catch(function(){if(box)box.innerHTML='<div class="stat">Excel reader load nahi hua (internet chahiye). Cells copy karke paste karein, ya CSV use karein.</div>'});
+  } else {rd.onload=function(){showPreview(prep(build(parse(rd.result))))};rd.readAsText(f)}
+};
+window.impText=function(t){if(!String(t).trim()){var b=document.getElementById("impPrev");if(b)b.innerHTML="";return}showPreview(prep(build(parse(t))))};
+window.impGo=function(){
+  if(!can("st")){try{toast("Aap ko students add karne ki ijazat nahi",2500)}catch(e){}return}
+  var rows=window._impRows||[],dp=document.getElementById("impDup")&&document.getElementById("impDup").checked;
+  var list=rows.filter(function(r){return!r.err&&(!r.dup||dp)});if(!list.length)return;
+  var added=0;
+  list.forEach(function(r){
+    var c=r.cls,sc=r.sec||"A";
+    var roll=(r.roll&&/^\d{1,4}$/.test(r.roll)&&!S.students.some(function(x){return+x.cls===+c&&(x.sec||"A")===sc&&String(x.roll)===r.roll}))?r.roll:nextRoll(c,sc);
+    var st={id:uid(),sec:sc,roll:roll,name:r.name,code:String(1000+Math.floor(Math.random()*9000)),cls:+c,att:{},grades:{},pay:[],
+      fee:{total:(_cfOf(c)>0?0:r.fee),paid:0},father:r.father,phone:r.phone,addr:r.addr};
+    if(r.mother)st.mother=r.mother;if(r.dob)st.dob=r.dob;if(r.adm)st.adm=r.adm;if(r.g)st.g=r.g;
+    if(r.blood)st.blood=r.blood;if(r.bform)st.bform=r.bform;if(r.rel)st.rel=r.rel;if(r.email)st.email=r.email;if(r.prev)st.prev=r.prev;
+    S.students.push(st);added++;
+  });
+  window._impRows=[];var b=document.getElementById("impPrev");if(b)b.innerHTML="";
+  var f=document.getElementById("impFile");if(f)f.value="";var t=document.getElementById("impT");if(t)t.value="";
+  commit();try{toast("✅ "+added+" students add ho gaye",3500)}catch(e){}
+};
+function card(){return '<details class="card" style="margin:8px 0 12px"><summary class="name" style="cursor:pointer">📊 Excel / CSV se students import karein</summary>'
+  +'<p class="stat">Heading wali row mein columns likhein: Name, Father, Mother, Class, Section, Roll, Gender, DOB, Admission Date, Phone, Address, Blood, B-Form, Religion, Email, Previous school, Fee. Sirf <b>Name</b> zaroori hai. Dates din/mahina/saal (15/03/2014) mein samjhi jati hain.</p>'
+  +'<div id="impDz" style="border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;cursor:pointer" onclick="document.getElementById(\'impFile\').click()" ondragover="event.preventDefault()" ondrop="event.preventDefault();impFile(event.dataTransfer.files[0])"><b>Excel / CSV file yahan chhodein</b><div class="stat">ya tap karke file chunein</div></div>'
+  +'<input id="impFile" type="file" accept=".xlsx,.xls,.csv,.tsv,.txt" hidden onchange="impFile(this.files[0])">'
+  +'<textarea id="impT" rows="3" placeholder="Ya Excel se copy kiya hua data yahan paste karein" oninput="impText(this.value)" aria-label="Paste students list" style="width:100%;margin-top:10px;font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink)"></textarea>'
+  +'<div id="impPrev"></div></details>'}
+var se=window.stEdit;
+if(typeof se==="function"){window.stEdit=function(){var h=se.apply(this,arguments);try{return can("st")?h+card():h}catch(e){return h}}}
+window.__imp={parse:parse,build:build,prep:prep,toDate:toDate,toClass:toClass};
+})();</script>
+<script id="sheetjs">(function(){
+var COLS=[{k:"name",l:"Name",w:170,t:"name"},{k:"cls",l:"Class",w:90,t:"cls"},{k:"sec",l:"Sec",w:56,t:"sec"},{k:"roll",l:"Roll",w:64,t:"roll"},{k:"g",l:"Gender",w:90,t:"g"},
+{k:"father",l:"Father",w:150,t:"text"},{k:"mother",l:"Mother",w:150,t:"text"},{k:"phone",l:"Phone",w:120,t:"phone"},{k:"addr",l:"Address",w:200,t:"text"},
+{k:"dob",l:"DOB",w:110,t:"date"},{k:"adm",l:"Admission",w:110,t:"date"},{k:"blood",l:"Blood",w:70,t:"text"},{k:"bform",l:"B-Form / CNIC",w:130,t:"text"},
+{k:"rel",l:"Religion",w:100,t:"text"},{k:"email",l:"Email",w:170,t:"email"},{k:"prev",l:"Previous school",w:170,t:"text"}];
+var st={ids:[],r:0,c:0,ed:null,undo:[],q:"",fc:"",open:false,msg:""};
+var $$=function(i){return document.getElementById(i)};
+var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+function clsOf(v){var s=String(v==null?"":v).trim().toLowerCase();if(!s)return null;
+  if(/play/.test(s))return -3;if(/nurs/.test(s))return -2;if(/^kg|kinder/.test(s))return -1;if(/prep/.test(s))return 0;
+  if(/^-?\d+$/.test(s)){var n=+s;return(n>=-3&&n<=10)?n:null}
+  var m=s.match(/\d+/);if(m)return(+m[0]>=1&&+m[0]<=10)?+m[0]:null;return null}
+function gOf(v){var s=String(v).trim().toLowerCase();return/^(m|male|boy|ladka)$/.test(s)?"M":/^(f|female|girl|ladki)$/.test(s)?"F":""}
+function isoOf(v){var s=String(v==null?"":v).trim(),m;
+  if(m=s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/))return fix(m[1],m[2],m[3]);
+  if(m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})$/))return fix(m[3],m[2],m[1]);return ""}
+function fix(y,m,d){y=+y;m=+m;d=+d;if(y<100)y+=y>40?1900:2000;if(m<1||m>12||d<1||d>31||y<1900||y>2100)return "";return y+"-"+("0"+m).slice(-2)+"-"+("0"+d).slice(-2)}
+function validate(col,raw){var v=String(raw==null?"":raw).trim();
+  switch(col.t){
+    case "name": return v?{v:v.slice(0,120)}:{err:"Naam khali nahi ho sakta"};
+    case "cls": var c=clsOf(v);return c===null?{err:"Class samajh nahi aayi (1-10, Nursery, KG)"}:{v:c};
+    case "sec": var u=v.toUpperCase().charAt(0);return /[A-D]/.test(u)?{v:u}:{err:"Section A se D tak hona chahiye"};
+    case "roll": if(v&&!/^\d{1,4}$/.test(v))return{err:"Roll sirf number ho"};return{v:v};
+    case "g": if(!v)return{v:""};var g=gOf(v);return g?{v:g}:{err:"Gender Male ya Female likhein"};
+    case "date": if(!v)return{v:""};var d=isoOf(v);return d?{v:d}:{err:"Date ghalat hai (jaise 15/03/2014)"};
+    case "phone": return{v:cleanPh(v)};
+    case "email": if(v&&v.indexOf("@")<1)return{err:"Email mein @ hona chahiye"};return{v:v};
+    default: return{v:v.slice(0,300)};
+  }}
+function shown(s,col){var v=s[col.k];if(col.t==="cls")try{return cn(v)}catch(e){return v};if(col.t==="g")return v==="M"?"Male":v==="F"?"Female":"";if(col.t==="date")return v||"";return v==null?"":v}
+function rawOf(s,col){return shown(s,col)}
+function setCell(s,col,raw){var r=validate(col,raw);if(r.err){st.msg=r.err;return false}
+  var old=s[col.k];if(old===r.v||(old==null&&r.v===""))return true;
+  st.undo.push({id:s.id,k:col.k,old:old,nv:r.v});if(st.undo.length>200)st.undo.shift();
+  s[col.k]=r.v;return true}
+function ids(){var q=st.q.toLowerCase();return S.students.filter(function(s){
+  if(st.fc!==""&&+s.cls!==+st.fc)return false;
+  return!q||(String(s.name)+" "+(s.father||"")+" "+(s.phone||"")+" "+(s.roll||"")).toLowerCase().indexOf(q)>=0
+}).map(function(s){return s.id})}
+function stOf(id){return S.students.find(function(s){return s.id===id})}
+function curStu(){return stOf(st.ids[st.r])}
+function body(){st.ids=ids();if(st.r>=st.ids.length)st.r=Math.max(0,st.ids.length-1);
+  var h='<tr><th class="sh-rn">#</th>'+COLS.map(function(c){return'<th>'+E(c.l)+'</th>'}).join("")+'</tr>';
+  st.ids.forEach(function(id,ri){var s=stOf(id);if(!s)return;
+    h+='<tr><th class="sh-rn">'+(ri+1)+'</th>'+COLS.map(function(c,ci){
+      var cur=ri===st.r&&ci===st.c,ed=st.ed&&st.ed.r===ri&&st.ed.c===ci;
+      if(ed)return'<td class="sh-cur"><input id="shIn" class="sh-in" value="'+E(st.ed.v)+'"></td>';
+      return'<td data-r="'+ri+'" data-c="'+ci+'" class="'+(cur?"sh-cur":"")+'">'+E(shown(s,c))+'</td>'}).join("")+'</tr>'});
+  var t=$$("shTab");if(t)t.innerHTML=h;
+  var inf=$$("shInfo");if(inf){var s=curStu(),c=COLS[st.c];inf.textContent=st.ids.length+" students · "+(s&&c?c.l+": "+shown(s,c):"")+(st.msg?"   ⚠ "+st.msg:"")}
+  if(st.ed){var i=$$("shIn");if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
+}
+function moveTo(r,c){st.r=Math.max(0,Math.min(st.ids.length-1,r));st.c=Math.max(0,Math.min(COLS.length-1,c));st.msg="";body();var td=document.querySelector('#shTab td[data-r="'+st.r+'"][data-c="'+st.c+'"]');if(td)td.scrollIntoView({block:"nearest",inline:"nearest"})}
+function startEdit(v){var s=curStu(),c=COLS[st.c];if(!s||!c)return;st.ed={r:st.r,c:st.c,v:v==null?rawOf(s,c):v};st.msg="";body()}
+function finish(save,dr,dc){if(!st.ed)return;var e=st.ed;st.ed=null;var s=stOf(st.ids[e.r]),c=COLS[e.c];
+  if(save&&s&&c){if(!setCell(s,c,e.v))st.ed=null;else commit(false)}
+  var nr=st.r,nc=st.c;moveTo(e.r+(dr||0),e.c+(dc||0));if(!(dr||dc))moveTo(nr,nc)}
+function clearCur(){var s=curStu(),c=COLS[st.c];if(!s||!c)return;if(setCell(s,c,""))commit(false);body()}
+function undo(){var u=st.undo.pop();if(!u)return;var s=stOf(u.id);if(s){if(u.old===undefined)delete s[u.k];else s[u.k]=u.old;commit(false)}st.msg="Undo ho gaya";body()}
+function parseGrid(t){var rows=String(t).replace(/\r/g,"").split("\n");if(rows.length&&rows[rows.length-1]==="")rows.pop();return rows.filter(function(r){return r!==""}).map(function(r){return r.split("\t")})}
+function pasteGrid(t){var g=parseGrid(t),ok=0,bad=0,firstErr="";
+  g.forEach(function(row,dr){row.forEach(function(v,dc){var s=stOf(st.ids[st.r+dr]),c=COLS[st.c+dc];if(!s||!c)return;
+    if(setCell(s,c,v))ok++;else{bad++;if(!firstErr)firstErr=st.msg}})});
+  commit(false);st.msg=(ok+" cell badle"+(bad?" · "+bad+" ghalat (skip): "+firstErr:""));body()}
+function csv(){var rows=[COLS.map(function(c){return c.l}).concat([])];st.ids.forEach(function(id){var s=stOf(id);rows.push(COLS.map(function(c){return shown(s,c)}))});
+  var t="\uFEFF"+rows.map(function(r){return r.map(function(v){return'"'+String(v).replace(/"/g,'""')+'"'}).join(",")}).join("\r\n");
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="students.csv";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+function build(){if($$("shOv"))return;var d=document.createElement("div");d.id="shOv";
+  d.innerHTML='<div class="sh-top"><button onclick="shClose()">✕ Band</button><b>📋 Students sheet</b><input id="shQ" placeholder="🔍 Search" style="width:130px"><select id="shFc"><option value="">Sab classes</option></select><button onclick="shUndo()">↶ Undo</button><button onclick="shCsv()">⬇ CSV</button><button onclick="shHelp()">⌨</button></div>'
+   +'<div class="sh-wrap" id="shWrap"><table id="shTab"></table></div><div class="sh-info" id="shInfo"></div>';
+  document.body.appendChild(d);
+  $$("shQ").addEventListener("input",function(){st.q=this.value;st.r=0;st.c=0;body()});
+  $$("shFc").addEventListener("change",function(){st.fc=this.value;st.r=0;st.c=0;body()});
+  var w=$$("shWrap");
+  w.addEventListener("click",function(e){var td=e.target.closest&&e.target.closest("td[data-r]");if(!td)return;
+    var r=+td.dataset.r,c=+td.dataset.c;if(st.ed&&(st.ed.r!==r||st.ed.c!==c))finish(true,0,0);
+    if(r===st.r&&c===st.c&&!st.ed){startEdit()}else moveTo(r,c)});
+  w.addEventListener("dblclick",function(e){var td=e.target.closest&&e.target.closest("td[data-r]");if(td&&!st.ed){moveTo(+td.dataset.r,+td.dataset.c);startEdit()}});
+  d.addEventListener("keydown",function(e){
+    var t=e.target;
+    if(t&&t.id==="shIn"){
+      if(e.key==="Enter"){e.preventDefault();finish(true,1,0)}
+      else if(e.key==="Tab"){e.preventDefault();finish(true,0,e.shiftKey?-1:1)}
+      else if(e.key==="Escape"){e.preventDefault();st.ed=null;body()}
+      return}
+    if(t&&(t.tagName==="INPUT"||t.tagName==="SELECT"))return;
+    var m=e.ctrlKey||e.metaKey,k=e.key;
+    if(k==="Escape"){shClose();return}
+    if(m&&(k==="z"||k==="Z")){e.preventDefault();undo();return}
+    if(m&&(k==="c"||k==="C")){var s=curStu(),c=COLS[st.c];if(s&&c){try{navigator.clipboard.writeText(String(shown(s,c)))}catch(x){}}return}
+    if(k==="ArrowDown"){e.preventDefault();moveTo(st.r+1,st.c)}
+    else if(k==="ArrowUp"){e.preventDefault();moveTo(st.r-1,st.c)}
+    else if(k==="ArrowRight"||k==="Tab"){e.preventDefault();moveTo(st.r,st.c+(e.shiftKey?-1:1))}
+    else if(k==="ArrowLeft"){e.preventDefault();moveTo(st.r,st.c-1)}
+    else if(k==="Enter"||k==="F2"){e.preventDefault();startEdit()}
+    else if(k==="Delete"||k==="Backspace"){e.preventDefault();clearCur()}
+    else if(k.length===1&&!m&&!e.altKey){e.preventDefault();startEdit(k)}
+  });
+  document.addEventListener("paste",function(e){if(!st.open||(e.target&&e.target.tagName==="INPUT"&&e.target.id!=="shIn"&&e.target.id!=="shQ"))return;
+    if(st.ed)return;var t=(e.clipboardData||window.clipboardData).getData("text");if(t){e.preventDefault();pasteGrid(t)}});
+}
+window.shOpen=function(){if(!can("st")){try{toast("Aap ko students edit karne ki ijazat nahi",2500)}catch(e){}return}
+  build();st.open=true;st.msg="";st.ed=null;var fc=$$("shFc");if(fc){var cl={};S.students.forEach(function(s){cl[+s.cls]=1});
+    fc.innerHTML='<option value="">Sab classes</option>'+Object.keys(cl).sort(function(a,b){return a-b}).map(function(c){var l=c;try{l=cn(c)}catch(e){}return'<option value="'+c+'">'+E(l)+'</option>'}).join("");fc.value=st.fc}
+  $$("shOv").style.display="flex";st.r=0;st.c=0;body()};
+window.shClose=function(){st.open=false;st.ed=null;var d=$$("shOv");if(d)d.style.display="none";try{render()}catch(e){}};
+window.shUndo=undo;window.shCsv=csv;
+window.shHelp=function(){alert("Sheet shortcuts:\nTap / arrows = select cell\nTap again, Enter or F2 = edit\nType = start editing\nTab / Enter = next cell (saves)\nEsc = cancel edit / close\nDelete = clear cell\nCtrl+Z = undo\nCtrl+C = copy cell\nCtrl+V = paste (Excel rows bhi chalti hain)\n\nAgar koi value ghalat ho to save nahi hoti aur reason dikhta hai.")};
+window.__sheet={validate:validate,parseGrid:parseGrid,isoOf:isoOf,clsOf:clsOf,setCell:setCell,COLS:COLS,st:st};
+var se=window.stEdit;
+if(typeof se==="function"){window.stEdit=function(){var h=se.apply(this,arguments);try{if(!can("st"))return h;
+  return h+'<div class="card" style="margin:8px 0 12px"><div class="name">📋 Excel jaisi sheet</div><p class="stat">Sab students ek sheet mein dekhein aur cells edit karein. Cell par tap karke select karein, phir dobara tap ya type karke badlein. Excel se cells copy karke paste bhi kar sakte hain.</p><button class="btn" onclick="shOpen()">📋 Sheet kholein</button></div>'}catch(e){return h}}}
+var css=document.createElement("style");css.textContent='#shOv{position:fixed;inset:0;z-index:99990;background:var(--bg,#0f0e24);color:var(--ink,#fff);display:flex;flex-direction:column;font-size:13px}#shOv .sh-top{display:flex;gap:6px;align-items:center;padding:8px;overflow-x:auto;background:var(--card,#1b1a3a);border-bottom:1px solid var(--line,#333)}#shOv .sh-top button,#shOv .sh-top input,#shOv .sh-top select{flex:none;min-height:34px;padding:0 10px;border:1px solid var(--line,#333);border-radius:10px;background:var(--card,#1b1a3a);color:var(--ink,#fff);font:inherit}#shOv .sh-wrap{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}#shTab{border-collapse:separate;border-spacing:0;font-size:13px}#shTab th,#shTab td{min-width:90px;max-width:260px;height:32px;padding:0 8px;border-right:1px solid var(--line,#333);border-bottom:1px solid var(--line,#333);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;background:var(--card,#1b1a3a);cursor:cell}#shTab thead th,#shTab tr:first-child th{position:sticky;top:0;z-index:3;background:var(--bg,#0f0e24);font-weight:800}#shTab .sh-rn{position:sticky;left:0;z-index:2;min-width:40px;text-align:center;color:#999}#shTab tr:first-child th.sh-rn{z-index:4}#shTab td.sh-cur{outline:2px solid #6d5efc;outline-offset:-2px;background:rgba(109,94,252,.18)}.sh-in{width:100%;height:28px;border:0;outline:none;background:transparent;color:inherit;font:inherit;padding:0}#shOv .sh-info{padding:6px 10px;border-top:1px solid var(--line,#333);background:var(--card,#1b1a3a);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}';
+document.head.appendChild(css);
 })();</script>
 </body>
 </html>
