@@ -223,8 +223,8 @@ function urBody(c,subj,term,qs){const pt=PAT(c),LT=["ا","ب","ج","د"],lnx=(h)
    else if(s.k==="tf")h+=`<tr><td style="${bx};width:7%">${UD(n)}</td><td style="${bx.replace("center","right")}">${q||"&nbsp;"}</td><td style="${bx};width:16%"></td></tr>`;
    else if(s.k==="letters")h+=`<div style="display:flex;align-items:flex-end;gap:10px;margin:10px 0"><b style="min-width:28px">${UD(n)}.</b><span style="letter-spacing:1px">${q.split(/[+\s]+/).filter(Boolean).join(" + ")}</span><b>=</b><span style="flex:1;border-bottom:1px dotted #000;height:24px"></span></div>`;
   else if(s.k==="word")h+=`<div style="display:flex;align-items:flex-end;gap:10px;margin:9px 0"><b style="min-width:28px">${UD(n)}.</b><span>${q}</span><span style="flex:1;border-bottom:1px dotted #000;height:24px"></span></div>`;
-   else if(s.k==="short")h+=row(n,`${q||"&nbsp;"}${lnx()}`);
-   else if(s.k==="long")h+=row(n,`${q||"&nbsp;"}<div style="display:flex;align-items:flex-end;gap:8px"><span>جواب:</span><span style="flex:1;border-bottom:1px solid #000;height:30px"></span></div>${lnx()}${lnx()}`);
+   else if(s.k==="short")h+=row(n,`${q||"&nbsp;"}${lnBlk(PLN.short)}`);
+   else if(s.k==="long")h+=row(n,`${q||"&nbsp;"}<div style="display:flex;align-items:flex-end;gap:8px"><span>جواب:</span><span style="flex:1;border-bottom:1px solid #000;height:30px"></span></div>${lnBlk(PLN.long)}`);
    else if(s.k==="essay")h+=row(n,`${q||"&nbsp;"}${lnx().repeat(8)}`);
    else h+=row(n,q||"&nbsp;")});
   return s.k==="tf"?`<table style="width:100%;border-collapse:collapse;margin:6px 0">${h}</table>`:h};
@@ -273,7 +273,7 @@ function saveChap(){if(!can("pp"))return;S.chap[cls+"|"+$("pp_subj").value]=$("b
 function bankCard(){if(!can("pp"))return"";const s=(S.settings.sub17.concat(S.settings.sub810))[0],ta='style="width:100%;font:inherit;border:2px solid var(--line);border-radius:12px;padding:8px;background:var(--card);color:var(--ink);margin-bottom:8px"';
  return `<div class="card"><div class="name">Auto paper (KPK board)</div><p class="stat">Papers are generated from chapters and your questions. Chapters for Class 9-10 Physics, Chemistry, Biology and Maths are already included; add chapters for other subjects below.</p><button class="btn" style="width:100%;margin:8px 0" onclick="autoGen()"> Auto-generate paper</button><p class="ok" id="pp_msg" role="status"></p>
  <label class="stat" for="bk_ch">Chapters (comma separated) for selected subject</label><textarea id="bk_ch" rows="2" ${ta}>${esc(chapOf(cls,($("pp_subj")||{}).value||SB(cls)[0]).join(", "))}</textarea><button class="ghost" onclick="saveChap()">Save chapters</button>
- <label class="stat" for="bk_q" style="display:block;margin-top:8px">Question bank: one question per line</label><select id="bk_t" style="margin:4px 0 8px"><option value="a">Section A (objective)</option><option value="b">Section B (short)</option><option value="c">Section C (long)</option></select><textarea id="bk_q" rows="3" ${ta}></textarea><button class="btn" style="width:100%" onclick="addBank()">Add to bank</button></div>`}
+ <label class="stat" for="bk_q" style="display:block;margin-top:8px">Question bank: one question per line</label><select id="bk_t" style="margin:4px 0 8px"><option value="a">Section A (objective)</option><option value="b">Section B (short)</option><option value="c">Section C (long)</option></select><textarea id="bk_q" rows="3" ${ta}></textarea><button class="btn" style="width:100%" onclick="addBank()">Add to bank</button><button class="ghost" style="width:100%;margin-top:6px" onclick="loadSampleBank()">Load sample questions (all kinds)</button></div>`}
 
 // ---- fee receipts (10 designs)
 function dlRcpt(id,pr){const v=$("rd"+id).value,m=($("pg"+id)||{}).value||"both",ink=($("ink"+id)||{}).checked,r=m==="half"?feeSetDoc([stu(id)],"half",1):m==="blank"?feeSetDoc([stu(id)],"full",1):m==="card"?cardOnly(id):(v[0]==="N"?rcp2(id,10+ +v.slice(1),ink,m):rcp2(id,+v.slice(1),ink,m));if(!r){alert("Please record a payment first.");return}pr?openDoc(r,true):dl((m==="card"?"feecard-":"receipt-")+fn(stu(id).name)+".html",LT(r))}
@@ -332,7 +332,7 @@ function scanPaper(f){if(!can("pp"))return;ocr(f,t=>{const ls=t.split("\n").map(
 function scanGuide(key,ch,f){if(!can("pp"))return;ocr(f,t=>{const g=S.guide[key]||{};setGuide(key,ch,((g[ch]||"")+"\n"+t.trim()).trim());render()})}
 const camBtn=(fn,l)=>`<label class="ghost" style="display:inline-block;cursor:pointer;padding:10px 14px;border:2px solid var(--line);border-radius:12px;margin:6px 0"> ${l}<input type="file" accept="image/*" capture="environment" style="display:none" onchange="${fn}"></label>`;
 function hdrCard(){if(!can("pp"))return"";const o=HD(),ck=(k,l)=>`<label style="display:inline-block;margin:4px 10px 4px 0"><input type="checkbox" ${o[k]?"checked":""} onchange="setHdr('${k}',this.checked)"> ${l}</label>`;
- return `<div class="card"><div class="name">Paper header &amp; scan</div><p class="stat">Show on the paper:</p>${ck("logo","Logo")}${ck("name","Student name")}${ck("father","Father")}${ck("roll","Roll no")}${ck("cls","Class")}${ck("sec","Section")}${ck("date","Date")}<br>${isAd()?camBtn("pickLogo(this.files[0])","School logo"):""}${S.settings.logo?"<img src='"+S.settings.logo+"' alt='logo' style='width:40px;height:40px;border-radius:50%;vertical-align:middle'>":""}<br>${isAd()?`<label class="stat" for="schUr">School name in Urdu (Urdu paper ke liye)</label><input id="schUr" value="${esc(S.settings.schoolUr||"")}" placeholder="مثلاً: النور پبلک سکول" style="margin:4px 0 8px" onchange="setSchoolUr(this.value)"><br>`:""}${isAd()?`<p class="stat" style="margin-top:8px">School stamp (appears on papers and receipts):</p>${camBtn("pickStamp(this.files[0])","Stamp photo")}${upBtn("pickStamp(this.files[0])","Upload PNG")}${S.settings.stamp?stampHTML(50)+`<button class="ghost" onclick="delStamp()">Remove stamp</button>`:""}<br>`:""}${camBtn("scanPaper(this.files[0])","Scan handwritten paper (camera)")}${upBtn("scanPaper(this.files[0])","Scan from gallery")}<p class="stat" style="margin-top:8px">Or put your own paper photo directly on the school template (without scanning):</p>${camBtn("addPaperImg(this.files[0])","Add photo from camera")}${upBtn("addPaperImg(this.files[0])","Add photo from gallery")}${PIMG.length?`<span class="stat">${PIMG.length} photo(s) </span><button class="ghost" onclick="PIMG=[];render()">Remove</button>`:""}<p class="ok" id="scanmsg" role="status"></p><p class="stat">Scan needs internet. Handwriting is sometimes misread, so please check every question.</p></div>`}
+ return `<div class="card"><div class="name">Paper header &amp; scan</div><p class="stat">Show on the paper:</p>${ck("logo","Logo")}${ck("name","Student name")}${ck("father","Father")}${ck("roll","Roll no")}${ck("cls","Class")}${ck("sec","Section")}${ck("date","Date")}<br>${isAd()?camBtn("pickLogo(this.files[0])","School logo"):""}${S.settings.logo?"<img src='"+S.settings.logo+"' alt='logo' style='width:40px;height:40px;border-radius:50%;vertical-align:middle'>":""}<br>${isAd()?`<label class="stat" for="schUr">School name in Urdu (for the Urdu paper)</label><input id="schUr" value="${esc(S.settings.schoolUr||"")}" placeholder="مثلاً: النور پبلک سکول" style="margin:4px 0 8px" onchange="setSchoolUr(this.value)"><br>`:""}${isAd()?`<p class="stat" style="margin-top:8px">School stamp (appears on papers and receipts):</p>${camBtn("pickStamp(this.files[0])","Stamp photo")}${upBtn("pickStamp(this.files[0])","Upload PNG")}${S.settings.stamp?stampHTML(50)+`<button class="ghost" onclick="delStamp()">Remove stamp</button>`:""}<br>`:""}${camBtn("scanPaper(this.files[0])","Scan handwritten paper (camera)")}${upBtn("scanPaper(this.files[0])","Scan from gallery")}<p class="stat" style="margin-top:8px">Or put your own paper photo directly on the school template (without scanning):</p>${camBtn("addPaperImg(this.files[0])","Add photo from camera")}${upBtn("addPaperImg(this.files[0])","Add photo from gallery")}${PIMG.length?`<span class="stat">${PIMG.length} photo(s) </span><button class="ghost" onclick="PIMG=[];render()">Remove</button>`:""}<p class="ok" id="scanmsg" role="status"></p><p class="stat">Scan needs internet. Handwriting is sometimes misread, so please check every question.</p></div>`}
 
 const stampHTML=(w=70)=>S.settings.stamp?`<img src="${esc(S.settings.stamp)}" alt="stamp" style="width:${w}px;height:auto;vertical-align:middle">`:"";
 function pickStamp(f){if(!f||!isAd())return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=260,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);S.settings.stamp=c.toDataURL("image/png");commit()};im.src=r.result};r.readAsDataURL(f)}
@@ -671,7 +671,16 @@ async function shrinkTo(f,max,q,maxKB){let u=await shrink(f,max,q),n=0;while(u.l
 let PIMG=[];
 async function addPaperImg(f){if(!f||!can("pp"))return;if(PIMG.length>=4){alert("Maximum 4 photos.");return}try{f=await cropFile(f,0);if(!f)return;PIMG.push(await shrinkTo(f,1000,.7,130));render()}catch(e){alert("Could not open the photo.")}}
 /* photo lagi ho to paper ka template (sawal/sections) hat jata hai: sirf header + photo + stamp */
-function paperBody(c,subj,term,qs){if(PIMG&&PIMG.length){const ur=PL==="ur";return `<div${ur?' dir="rtl" lang="ur"':''} style="page-break-after:always">${pHead(c,subj,term,PAT(c),ur?1:0)}${imgsHTML()}<div style="text-align:${ur?"left":"right"};margin-top:16px"></div></div>`}return paperBody0(c,subj,term,qs)}
+let PLN={short:1,long:2,dg:0,lp:0};
+const dgBox=cm=>`<div style="margin:10px 0;page-break-inside:avoid"><div style="border:1.5px solid #000;height:${cm}cm"></div></div>`;
+const dgQ=html=>{let out=html;const ur=PL==="ur";for(const it of (PLN.dgq||[])){const disp=ur?UD(String(it.q)):String(it.q);const esc2=disp.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");const re=new RegExp('<div style="display:flex;[^"]*margin:9px 0"><b style="min-width:28px">'+esc2+'\\.</b>');const m=re.exec(out);if(!m)continue;const after=m.index+m[0].length;const nx=out.slice(after).search(/<div style="display:flex;[^"]*margin:9px 0"><b style="min-width:28px">/);const pos=nx<0?out.length:after+nx;out=out.slice(0,pos)+dgBox(it.cm)+out.slice(pos)}return out};
+const lpBlk=()=>{const n=+PLN.lp||0,k=+PLN.lpn||26;let s="";for(let i=0;i<n;i++)s+=`<div style="page-break-before:always">${lnBlk(k)}</div>`;return s};
+const dgBlk=()=>{const d=+PLN.dg||0;if(d<=0)return"";const ur=PL==="ur";return `<div style="margin-top:16px;page-break-inside:avoid"><div style="font-weight:700;margin-bottom:4px;${ur?"font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif;text-align:right;font-size:17px":""}">${ur?"خاکہ / تصویر":"Diagram / Picture"}</div><div style="border:1.5px solid #000;height:${d}cm"></div></div>`};
+const pvTerm=()=>{const e=document.getElementById("pp_term");return e&&e.value?e.value:S.settings.term};
+const pvLn=()=>{const a=document.getElementById("pp_lnS"),b=document.getElementById("pp_lnL"),d=document.getElementById("pp_dg"),e=document.getElementById("pp_lp"),f=document.getElementById("pp_lpn"),g=document.getElementById("pp_dgq");const dgq=g?String(g.value||"").split(/[,;\n]+/).map(x=>x.split(":").map(y=>y.trim())).filter(x=>x.length===2&&+x[0]>0&&+x[1]>0).map(x=>({q:+x[0],cm:+x[1]})):[];return{dgq:dgq,short:a?Math.max(0,+a.value||0):1,long:b?Math.max(0,+b.value||0):2,dg:d?Math.max(0,+d.value||0):0,lp:e?Math.max(0,+e.value||0):0,lpn:f?Math.max(1,+f.value||26):26}};
+const lnBlk=n=>Array.from({length:Math.max(0,+n||0)},()=>'<div style="border-bottom:1px solid #000;height:30px"></div>').join("");
+function paperBody(c,subj,term,qs,ln){const _o=PLN;PLN=Object.assign({short:1,long:2,dg:0,lp:0,dgq:[]},ln||{});try{return dgQ(paperBody1(c,subj,term,qs))+dgBlk()+lpBlk()}finally{PLN=_o}}
+function paperBody1(c,subj,term,qs){if(PIMG&&PIMG.length){const ur=PL==="ur";return `<div${ur?' dir="rtl" lang="ur"':''} style="page-break-after:always">${pHead(c,subj,term,PAT(c),ur?1:0)}${imgsHTML()}<div style="text-align:${ur?"left":"right"};margin-top:16px"></div></div>`}return paperBody0(c,subj,term,qs)}
 const imgsHTML=()=>PIMG.map(s=>`<div style="margin:10px 0;text-align:center"><img src="${s}" style="max-width:100%"></div>`).join("");
 const whoAmI=()=>me.admin?{k:"admin",n:"Admin"}:me.role==="t"?{k:"t"+me.tid,n:(S.teachers.find(t=>t.id===me.tid)||{}).name||"Teacher"}:{k:"s"+me.sid,n:((stu(me.sid)||{}).name||"Student")+" (family)"};
 const gcid=(k,t)=>"g"+[...(k+t)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
@@ -738,16 +747,16 @@ function payMulti(id){if(!isAd())return;const s=stu(id);ledger(s);const rows=[];
 function setTotal(id,v){if(!isAd())return;const s=stu(id);ledger(s);const t=r2(Math.max(0,+v||0)),d=r2(t-s.fee.total);if(d===0)return;s.ch.push({id:uid(),d:ld(),m:ld().slice(0,7),h:d>0?"Adjustment (extra)":"Adjustment (discount)",a:d,k:"adj"});recalc(s);commit()}
 const paperDoc=b=>`<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Question paper</title><link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><style>html,body{background:#fff!important;color:#111!important;color-scheme:only light}body{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Alvi Nastaleeq","Noto Naskh Arabic",system-ui,sans-serif}p,div,li,td,th,h1,h2,h3,h4,span{unicode-bidi:plaintext;line-height:1.9}</style><body style="font-size:15px;max-width:700px;margin:20px auto;padding:0 12px">${b}`;
 const fn=x=>String(x).replace(/\W+/g,"-");
-function savePaper(){if(!can("pp"))return;const qs=PAT(cls).sections.map((s,i)=>$("pq"+i).value.split("\n").map(x=>x.trim()).filter(Boolean));S.papers.list.unshift({id:uid(),imgs:PIMG.slice(),lang:PL,cls:+cls,subj:$("pp_subj").value,term:S.settings.term,date:today,qs});commit()}
+function savePaper(){if(!can("pp"))return;const qs=PAT(cls).sections.map((s,i)=>$("pq"+i).value.split("\n").map(x=>x.trim()).filter(Boolean));S.papers.list.unshift({id:uid(),imgs:PIMG.slice(),lang:PL,cls:+cls,subj:$("pp_subj").value,term:pvTerm(),ln:pvLn(),date:today,qs});commit()}
 function delPaper(id){if(!can("pp"))return;S.papers.list=S.papers.list.filter(x=>x.id!==id);commit()}
-function dlPaper(id){const p=S.papers.list.find(x=>x.id===id);if(p){const o=PL,oi=PIMG;PL=p.lang||"en";PIMG=p.imgs||[];const d=paperDoc(paperBody(p.cls,p.subj,p.term,p.qs));PL=o;PIMG=oi;dl("paper-class"+p.cls+"-"+fn(p.subj)+".html",d)}if(0)dl("paper-class"+p.cls+"-"+fn(p.subj)+".html",paperDoc(paperBody(p.cls,p.subj,p.term,p.qs)))}
+function dlPaper(id){const p=S.papers.list.find(x=>x.id===id);if(p){const o=PL,oi=PIMG;PL=p.lang||"en";PIMG=p.imgs||[];const d=paperDoc(paperBody(p.cls,p.subj,p.term,p.qs,p.ln));PL=o;PIMG=oi;dl("paper-class"+p.cls+"-"+fn(p.subj)+".html",d)}if(0)dl("paper-class"+p.cls+"-"+fn(p.subj)+".html",paperDoc(paperBody(p.cls,p.subj,p.term,p.qs,p.ln)))}
 function dlBlank(){const s=$("pp_subj").value;dl("blank-paper-class"+cls+"-"+fn(s)+".html",paperDoc(paperBody(cls,s,S.settings.term,[])))}
 function dlAllPapers(){let b="";for(const c of ALLC())SB(c).forEach(s=>{b+=paperBody(c,s,S.settings.term,[])});dl("blank-papers-all-classes.html",paperDoc(b))}
 function allPat(){return paperDoc(`<h1>${esc(S.settings.school)}: paper patterns</h1>`+ALLC().map(c=>{const p=PAT(c);return `<h2>${cn(c)} (${totalM(p)} marks, ${esc(p.time)})</h2><table border=1 cellpadding=6 style="border-collapse:collapse;width:100%"><tr><th>Section</th><th>Type</th><th>Questions</th><th>Attempt</th><th>Marks each</th><th>Total</th></tr>${p.sections.map(s=>`<tr><td>${esc(s.n)}</td><td>${esc(s.t)}</td><td>${s.q}</td><td>${s.a}</td><td>${s.m}</td><td>${s.a*s.m}</td></tr>`).join("")}</table>`}).join(""))}
 function ppView(){const pt=PAT(cls),ad=isAd(),ed=can("pp"),ta='style="width:100%;font:inherit;border:2px solid var(--line);border-radius:12px;padding:8px;background:var(--card);color:var(--ink);margin-bottom:8px"';
  $("sub").textContent=`${cn(cls)}: ${totalM(pt)} marks, ${pt.time}`;
  const pat=`<div class="card"><div class="name" style="margin-bottom:6px">Paper pattern</div>${pt.sections.map((s,i)=>ad?`<div class="card" style="box-shadow:none"><div class="grid" style="grid-template-columns:60px 1fr;margin:0 0 8px"><input value="${esc(s.n)}" aria-label="Section letter" onchange="setSec(${i},'n',this.value)"><input value="${esc(s.t)}" list="uti" aria-label="Section title" onchange="setSec(${i},'t',this.value)"></div><div class="grid" style="grid-template-columns:1fr 1fr 1fr;margin:0 0 6px"><input type="number" min="0" value="${s.q}" aria-label="Questions" onchange="setSec(${i},'q',this.value)"><input type="number" min="0" value="${s.a}" aria-label="Attempt" onchange="setSec(${i},'a',this.value)"><input type="number" min="0" value="${s.m}" aria-label="Marks each" onchange="setSec(${i},'m',this.value)"></div><select aria-label="Section type" style="margin:0 0 6px" onchange="setSec(${i},'k',this.value)">${(PL==="ur"?UK:[["","Normal list"],["mcq","MCQ with options"],["mcq0","MCQ without options"],["tf","True / False"],["match","Match columns"],["blank","Fill in the blanks"],["short","Short, with answer lines"]]).map(([v,l])=>`<option value="${v}" ${(s.k||"")===v?"selected":""}>${l}</option>`).join("")}</select><div class="row"><span class="stat">Questions, attempt, marks each</span><button class="ghost" onclick="delSec(${i})">Remove</button></div></div>`:`<div class="row" style="padding:5px 0"><span>${esc(s.n)}: ${esc(s.t)}</span><span class="stat">${s.a<s.q?"attempt "+s.a+" of "+s.q:s.q+" questions"}, ${s.m} each = ${s.a*s.m}</span></div>`).join("")}${ad?`<div class="add"><input value="${esc(pt.time)}" aria-label="Time allowed" onchange="setTime(this.value)">${PL==="ur"?`<datalist id="uti">${UP.map(x=>`<option value="${x[2]}">`).join("")}</datalist><select aria-label="Add question type" onchange="addUrPre(this.value)"><option value=""> Add question type</option>${UP.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join("")}</select>`:`<button class="btn" onclick="addSec()">Add section</button>`}${PL==="ur"?`<select aria-label="Ready-made Urdu pattern" onchange="urPreset(this.value);this.value=''" style="margin:6px 0"><option value="">Ready-made Urdu patterns...</option>${Object.entries(URP).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join("")}</select>`:""}<button class="ghost" onclick="resetPat()">Default</button><select aria-label="Copy pattern from another class" onchange="copyPat(this.value);this.value=''" style="margin:6px 0"><option value=""> Copy the pattern of another class to this class...</option>${ALLC().filter(c=>+c!==+cls).map(c=>`<option value="${c}">${esc(cn(c))} ka pattern</option>`).join("")}</select></div>`:`<div class="stat">Time allowed: ${esc(pt.time)}</div>`}</div>`;
- const build=`<div class="card"><div class="name">Question paper</div>${langSel()}<select id="pp_subj" aria-label="Subject" style="margin:8px 0" onchange="if($('bk_ch'))$('bk_ch').value=chapOf(cls,this.value).join(', ')">${SB(cls).filter(subOK).map(k=>`<option>${esc(k)}</option>`).join("")}</select>${ed?pt.sections.map((s,i)=>`<label class="stat" for="pq${i}">Section ${esc(s.n)}: ${esc(s.t)} ${kh(s)}</label><textarea id="pq${i}" rows="3" ${ta}></textarea>`).join("")+'<button class="btn" style="width:100%;margin-bottom:8px" onclick="savePaper()">Save paper</button>':""}<button class="ghost" onclick="dlBlank()">Download blank paper</button><button class="ghost" onclick="dlAllPapers()">Blank papers for all classes</button><button class="ghost" onclick="dl('all-class-patterns.html',allPat())">Patterns for all classes</button></div>`;
+ const build=`<div class="card"><div class="name">Question paper</div>${langSel()}<select id="pp_subj" aria-label="Subject" style="margin:8px 0" onchange="if($('bk_ch'))$('bk_ch').value=chapOf(cls,this.value).join(', ')">${SB(cls).filter(subOK).map(k=>`<option>${esc(k)}</option>`).join("")}</select><label class="stat" for="pp_term">Term</label><select id="pp_term" style="margin:6px 0">${(S.settings.terms||["Term 1","Term 2","Final"]).map(t=>`<option${t===S.settings.term?" selected":""}>${esc(t)}</option>`).join("")}</select><label class="stat" for="pp_lnS">Answer lines after each short question</label><input id="pp_lnS" type="number" min="0" max="10" value="1" style="margin:4px 0 6px"><label class="stat" for="pp_lnL">Answer lines after each long question</label><input id="pp_lnL" type="number" min="0" max="12" value="2" style="margin:4px 0 8px"><label class="stat" for="pp_dg">Diagram / picture space at the end of paper (cm, 0 = none)</label><input id="pp_dg" type="number" min="0" max="25" value="0" style="margin:4px 0 8px"><label class="stat" for="pp_lp">Lines-only pages at the end (pages with only ruled lines, 0 = none)</label><input id="pp_lp" type="number" min="0" max="5" value="0" style="margin:4px 0 8px"><label class="stat" for="pp_lpn">Lines on each lines-only page</label><input id="pp_lpn" type="number" min="1" max="40" value="26" style="margin:4px 0 8px"><label class="stat" for="pp_dgq">Diagram space after question (question no:cm, e.g. 7:6, 10:8)</label><input id="pp_dgq" type="text" placeholder="7:6, 10:8" style="margin:4px 0 8px">${ed?pt.sections.map((s,i)=>`<label class="stat" for="pq${i}">Section ${esc(s.n)}: ${esc(s.t)} ${kh(s)}</label><textarea id="pq${i}" rows="3" ${ta}></textarea>`).join("")+'<button class="btn" style="width:100%;margin-bottom:8px" onclick="savePaper()">Save paper</button>':""}<button class="ghost" onclick="dlBlank()">Download blank paper</button><button class="ghost" onclick="dlAllPapers()">Blank papers for all classes</button><button class="ghost" onclick="dl('all-class-patterns.html',allPat())">Patterns for all classes</button></div>`;
  const saved=S.papers.list.filter(x=>x.cls==cls).map(x=>`<div class="card row"><div><div class="name">${esc(x.subj)}</div><div class="stat">${esc(x.term)}, ${esc(x.date)}</div></div><div><button class="ghost" onclick="dlPaper('${x.id}')">Download</button>${ed?`<button class="ghost" onclick="delPaper('${x.id}')">Delete</button>`:""}</div></div>`).join("");
  return pat+build+hdrCard()+bankCard()+(saved?'<div class="name" style="margin:4px 0 8px">Saved papers</div>'+saved:"")}
 function apView(){$("sub").textContent="Choose colours and text size";const dp=lsGet("cbpal")||"",th=lsGet("cbtheme")||"light",sz=lsGet("cbsize")||"n",sp=PALS[S.settings.palette]||PALS.violet;
@@ -1477,9 +1486,9 @@ o.innerHTML='<div class="bar"><button class="ghost" id="dv_c">✖ Close</button>
 const f=document.getElementById("dv_f");f.style.colorScheme="light";f.style.background="#fff";f.srcdoc=LT(html);document.getElementById("dv_c").onclick=()=>o.remove();
 document.getElementById("dv_p").onclick=()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){alert("Could not print. Use Download.")}};
 document.getElementById("dv_d").onclick=()=>dl(name||"document.html",html)};
-const pHTML=p=>{const o=PL,oi=PIMG;PL=p.lang||"en";PIMG=p.imgs||[];try{return paperDoc(paperBody(p.cls,p.subj,p.term,p.qs))}finally{PL=o;PIMG=oi}};
+const pHTML=p=>{const o=PL,oi=PIMG;PL=p.lang||"en";PIMG=p.imgs||[];try{return paperDoc(paperBody(p.cls,p.subj,p.term,p.qs,p.ln))}finally{PL=o;PIMG=oi}};
 window.viewPaper=id=>{const p=S.papers.list.find(x=>x.id===id);if(p)showDoc(pHTML(p),"paper-class"+p.cls+"-"+fn(p.subj)+".html")};
-window.prevPaper=function(){const qs=PAT(cls).sections.map((s,i)=>($("pq"+i)?$("pq"+i).value:"").split("\n").map(x=>x.trim()).filter(Boolean)),su=$("pp_subj").value;showDoc(paperDoc(paperBody(cls,su,S.settings.term,qs)),"paper-class"+cls+"-"+fn(su)+".html")};
+window.prevPaper=function(){const qs=PAT(cls).sections.map((s,i)=>($("pq"+i)?$("pq"+i).value:"").split("\n").map(x=>x.trim()).filter(Boolean)),su=$("pp_subj").value;showDoc(paperDoc(paperBody(cls,su,pvTerm(),qs,pvLn())),"paper-class"+cls+"-"+fn(su)+".html")};
 window.prevBlank=function(){const su=$("pp_subj").value;showDoc(paperDoc(paperBody(cls,su,S.settings.term,[])),"blank-paper-"+fn(su)+".html")};
 // ---- Urdu paper: poora Urdu mein
 let PQ={},PS="";
@@ -6310,8 +6319,8 @@ if(typeof de==="function"){window.detailsEd=function(s){
   return base+more;
 };}
 if(typeof ss==="function"){window.setStu=function(id,k,v){
-  if(k==="name"&&!String(v).trim()){try{toast("Naam khali nahi ho sakta",2500)}catch(e){}return}
-  if(k==="email"&&String(v).trim()&&String(v).indexOf("@")<1){try{toast("Email mein @ hona chahiye",2500)}catch(e){}return}
+  if(k==="name"&&!String(v).trim()){try{toast("Name cannot be empty",2500)}catch(e){}return}
+  if(k==="email"&&String(v).trim()&&String(v).indexOf("@")<1){try{toast("Email must contain @",2500)}catch(e){}return}
   return ss.apply(this,arguments)};}
 })();</script>
 <script id="importjs">(function(){
@@ -6379,13 +6388,13 @@ function prep(res){
 function showPreview(rows){
   var box=document.getElementById("impPrev");if(!box)return;
   window._impRows=rows;
-  if(!rows.length){box.innerHTML='<div class="stat">Koi student nahi mila. Pehli row mein heading (Name, Father, Class...) likhein.</div>';return}
+  if(!rows.length){box.innerHTML='<div class="stat">No students found. Put headings (Name, Father, Class...) in the first row.</div>';return}
   var ok=rows.filter(function(r){return!r.err}).length,skipErr=rows.length-ok,dup=rows.filter(function(r){return!r.err&&r.dup}).length;
   var tr=rows.slice(0,10).map(function(r){return'<tr><td>'+(r.err?'❌':r.dup?'↺':r.warn?'⚠':'✅')+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.father)+'</td><td>'+esc(cn(r.cls))+'-'+esc(r.sec)+'</td><td>'+esc(r.g==="M"?"Male":r.g==="F"?"Female":"")+'</td><td>'+esc(r.dob)+'</td><td>'+esc(r.adm)+'</td><td>'+esc(r.phone)+'</td></tr>'}).join("");
   var notes=rows.filter(function(r){return r.err||r.warn}).slice(0,5).map(function(r){return'<div class="stat">Row '+r.n+' ('+esc(r.name)+'): '+esc(r.err||r.warn)+'</div>'}).join("");
   box.innerHTML='<div class="stat" style="margin:8px 0"><b>'+rows.length+'</b> students mile · <b>'+ok+'</b> add honge'+(dup?' · <b>'+dup+'</b> pehle se maujood (skip)':'')+(skipErr?' · <b>'+skipErr+'</b> mein masla (skip)':'')+'</div>'
     +'<div style="overflow-x:auto"><table style="width:100%;font-size:12px;border-collapse:collapse"><tr><th></th><th>Name</th><th>Father</th><th>Class</th><th>Gender</th><th>DOB</th><th>Admission</th><th>Phone</th></tr>'+tr+'</table></div>'+notes
-    +'<label class="stat" style="display:block;margin:8px 0"><input type="checkbox" id="impDup"> Pehle se maujood students bhi add karein</label>'
+    +'<label class="stat" style="display:block;margin:8px 0"><input type="checkbox" id="impDup"> Also add students that already exist</label>'
     +(ok?'<button class="btn" style="width:100%" onclick="impGo()">✅ '+ok+' students add karein</button>':'');
 }
 function loadXlsx(){return new Promise(function(res,rej){if(window.XLSX)return res();var s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";s.onload=res;s.onerror=function(){rej(new Error("xlsx"))};document.head.appendChild(s)})}
@@ -6393,13 +6402,13 @@ window.impFile=function(f){if(!f)return;var n=f.name.toLowerCase(),rd=new FileRe
   if(/\.(xlsx|xls|xlsm|ods)$/.test(n)){
     var box=document.getElementById("impPrev");if(box)box.innerHTML='<div class="stat">Excel file padh raha hoon...</div>';
     loadXlsx().then(function(){rd.onload=function(){try{var wb=XLSX.read(rd.result,{type:"array",cellDates:true}),ws=wb.Sheets[wb.SheetNames[0]];
-        var tbl=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:""});showPreview(prep(build(tbl)))}catch(e){if(box)box.innerHTML='<div class="stat">Ye Excel file nahi khuli. Cells copy karke paste karein, ya CSV save karein.</div>'}};rd.readAsArrayBuffer(f)})
-    .catch(function(){if(box)box.innerHTML='<div class="stat">Excel reader load nahi hua (internet chahiye). Cells copy karke paste karein, ya CSV use karein.</div>'});
+        var tbl=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:""});showPreview(prep(build(tbl)))}catch(e){if(box)box.innerHTML='<div class="stat">This Excel file could not be opened. Copy the cells and paste them, or save the file as CSV.</div>'}};rd.readAsArrayBuffer(f)})
+    .catch(function(){if(box)box.innerHTML='<div class="stat">Excel reader could not load (internet needed). Copy the cells and paste them, or use a CSV file.</div>'});
   } else {rd.onload=function(){showPreview(prep(build(parse(rd.result))))};rd.readAsText(f)}
 };
 window.impText=function(t){if(!String(t).trim()){var b=document.getElementById("impPrev");if(b)b.innerHTML="";return}showPreview(prep(build(parse(t))))};
 window.impGo=function(){
-  if(!can("st")){try{toast("Aap ko students add karne ki ijazat nahi",2500)}catch(e){}return}
+  if(!can("st")){try{toast("You are not allowed to add students",2500)}catch(e){}return}
   var rows=window._impRows||[],dp=document.getElementById("impDup")&&document.getElementById("impDup").checked;
   var list=rows.filter(function(r){return!r.err&&(!r.dup||dp)});if(!list.length)return;
   var added=0;
@@ -6416,11 +6425,11 @@ window.impGo=function(){
   var f=document.getElementById("impFile");if(f)f.value="";var t=document.getElementById("impT");if(t)t.value="";
   commit();try{toast("✅ "+added+" students add ho gaye",3500)}catch(e){}
 };
-function card(){return '<details class="card" style="margin:8px 0 12px"><summary class="name" style="cursor:pointer">📊 Excel / CSV se students import karein</summary>'
-  +'<p class="stat">Heading wali row mein columns likhein: Name, Father, Mother, Class, Section, Roll, Gender, DOB, Admission Date, Phone, Address, Blood, B-Form, Religion, Email, Previous school, Fee. Sirf <b>Name</b> zaroori hai. Dates din/mahina/saal (15/03/2014) mein samjhi jati hain.</p>'
-  +'<div id="impDz" style="border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;cursor:pointer" onclick="document.getElementById(\'impFile\').click()" ondragover="event.preventDefault()" ondrop="event.preventDefault();impFile(event.dataTransfer.files[0])"><b>Excel / CSV file yahan chhodein</b><div class="stat">ya tap karke file chunein</div></div>'
+function card(){return '<details class="card" style="margin:8px 0 12px"><summary class="name" style="cursor:pointer">📊 Import students from Excel / CSV</summary>'
+  +'<p class="stat">Write the column headings in the first row: Name, Father, Mother, Class, Section, Roll, Gender, DOB, Admission Date, Phone, Address, Blood, B-Form, Religion, Email, Previous school, Fee. Only <b>Name</b> is required. Dates are read as day/month/year (15/03/2014).</p>'
+  +'<div id="impDz" style="border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;cursor:pointer" onclick="document.getElementById(\'impFile\').click()" ondragover="event.preventDefault()" ondrop="event.preventDefault();impFile(event.dataTransfer.files[0])"><b>Drop Excel / CSV file here</b><div class="stat">or tap to choose a file</div></div>'
   +'<input id="impFile" type="file" accept=".xlsx,.xls,.csv,.tsv,.txt" hidden onchange="impFile(this.files[0])">'
-  +'<textarea id="impT" rows="3" placeholder="Ya Excel se copy kiya hua data yahan paste karein" oninput="impText(this.value)" aria-label="Paste students list" style="width:100%;margin-top:10px;font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink)"></textarea>'
+  +'<textarea id="impT" rows="3" placeholder="Or paste data copied from Excel here" oninput="impText(this.value)" aria-label="Paste students list" style="width:100%;margin-top:10px;font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink)"></textarea>'
   +'<div id="impPrev"></div></details>'}
 var se=window.stEdit;
 if(typeof se==="function"){window.stEdit=function(){var h=se.apply(this,arguments);try{return can("st")?h+card():h}catch(e){return h}}}
@@ -6445,7 +6454,7 @@ function isoOf(v){var s=String(v==null?"":v).trim(),m;
 function fix(y,m,d){y=+y;m=+m;d=+d;if(y<100)y+=y>40?1900:2000;if(m<1||m>12||d<1||d>31||y<1900||y>2100)return "";return y+"-"+("0"+m).slice(-2)+"-"+("0"+d).slice(-2)}
 function validate(col,raw){var v=String(raw==null?"":raw).trim();
   switch(col.t){
-    case "name": return v?{v:v.slice(0,120)}:{err:"Naam khali nahi ho sakta"};
+    case "name": return v?{v:v.slice(0,120)}:{err:"Name cannot be empty"};
     case "cls": var c=clsOf(v);return c===null?{err:"Class samajh nahi aayi (1-10, Nursery, KG)"}:{v:c};
     case "sec": var u=v.toUpperCase().charAt(0);return /[A-D]/.test(u)?{v:u}:{err:"Section A se D tak hona chahiye"};
     case "roll": if(v&&!/^\d{1,4}$/.test(v))return{err:"Roll sirf number ho"};return{v:v};
@@ -6527,7 +6536,7 @@ function build(){if($$("shOv"))return;var d=document.createElement("div");d.id="
   document.addEventListener("paste",function(e){if(!st.open||(e.target&&e.target.tagName==="INPUT"&&e.target.id!=="shIn"&&e.target.id!=="shQ"))return;
     if(st.ed)return;var t=(e.clipboardData||window.clipboardData).getData("text");if(t){e.preventDefault();pasteGrid(t)}});
 }
-window.shOpen=function(){if(!can("st")){try{toast("Aap ko students edit karne ki ijazat nahi",2500)}catch(e){}return}
+window.shOpen=function(){if(!can("st")){try{toast("You are not allowed to edit students",2500)}catch(e){}return}
   build();st.open=true;st.msg="";st.ed=null;var fc=$$("shFc");if(fc){var cl={};S.students.forEach(function(s){cl[+s.cls]=1});
     fc.innerHTML='<option value="">Sab classes</option>'+Object.keys(cl).sort(function(a,b){return a-b}).map(function(c){var l=c;try{l=cn(c)}catch(e){}return'<option value="'+c+'">'+E(l)+'</option>'}).join("");fc.value=st.fc}
   $$("shOv").style.display="flex";st.r=0;st.c=0;body()};
@@ -6540,6 +6549,145 @@ if(typeof se==="function"){window.stEdit=function(){var h=se.apply(this,argument
   return h+'<div class="card" style="margin:8px 0 12px"><div class="name">📋 Excel jaisi sheet</div><p class="stat">Sab students ek sheet mein dekhein aur cells edit karein. Cell par tap karke select karein, phir dobara tap ya type karke badlein. Excel se cells copy karke paste bhi kar sakte hain.</p><button class="btn" onclick="shOpen()">📋 Sheet kholein</button></div>'}catch(e){return h}}}
 var css=document.createElement("style");css.textContent='#shOv{position:fixed;inset:0;z-index:99990;background:var(--bg,#0f0e24);color:var(--ink,#fff);display:flex;flex-direction:column;font-size:13px}#shOv .sh-top{display:flex;gap:6px;align-items:center;padding:8px;overflow-x:auto;background:var(--card,#1b1a3a);border-bottom:1px solid var(--line,#333)}#shOv .sh-top button,#shOv .sh-top input,#shOv .sh-top select{flex:none;min-height:34px;padding:0 10px;border:1px solid var(--line,#333);border-radius:10px;background:var(--card,#1b1a3a);color:var(--ink,#fff);font:inherit}#shOv .sh-wrap{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}#shTab{border-collapse:separate;border-spacing:0;font-size:13px}#shTab th,#shTab td{min-width:90px;max-width:260px;height:32px;padding:0 8px;border-right:1px solid var(--line,#333);border-bottom:1px solid var(--line,#333);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;background:var(--card,#1b1a3a);cursor:cell}#shTab thead th,#shTab tr:first-child th{position:sticky;top:0;z-index:3;background:var(--bg,#0f0e24);font-weight:800}#shTab .sh-rn{position:sticky;left:0;z-index:2;min-width:40px;text-align:center;color:#999}#shTab tr:first-child th.sh-rn{z-index:4}#shTab td.sh-cur{outline:2px solid #6d5efc;outline-offset:-2px;background:rgba(109,94,252,.18)}.sh-in{width:100%;height:28px;border:0;outline:none;background:transparent;color:inherit;font:inherit;padding:0}#shOv .sh-info{padding:6px 10px;border-top:1px solid var(--line,#333);background:var(--card,#1b1a3a);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}';
 document.head.appendChild(css);
+})();</script>
+<script id="samplebankjs">(function(){
+var EN={a:["Plural of child?|childs|childes|children|childen","Which word is a verb?|table|run|happy|blue","Which word is a noun?|quickly|run|beautiful|dog","Opposite of hot?|sunny|tall|warm|cold","She ___ to school daily.|going|gone|go|goes"],
+ blank:["I ______ a student.","They ______ playing now.","We ______ our homework every night."],
+ tf:["A noun is a naming word.","Cats are a kind of fruit.","Pakistan is a country in Asia."],
+ match:["Cat|Animal that says meow","Apple|A fruit","Run|To move fast"],
+ short:["Write the plural of 'book'.","Write two antonyms of 'big'.","Make a sentence using the word 'happy'."],
+ word:["Happy","School","Teacher"],
+ long:["Write a letter to your friend inviting him to your birthday.","Write a paragraph about your school.","Describe your favourite season in detail."],
+ essay:["My Best Friend","My Family","My Pet Animal"]};
+var SCI={a:["Which gas do plants take in?|Nitrogen|Hydrogen|Oxygen|Carbon dioxide","Which organ pumps blood?|Lungs|Liver|Brain|Heart","Water freezes at what temperature?|100 °C|50 °C|-10 °C|0 °C"],
+ blank:["Plants make food by ______.","The Earth goes round the ______.","Bones give our body its ______."],
+ tf:["The Sun is a star.","Fish breathe with lungs.","Iron is a liquid at room temperature."],
+ match:["Plant|Makes its own food","Herbivore|Eats only plants","Solid|Has a fixed shape"],
+ short:["Name three states of matter.","What is the function of roots?","Why do we need the sun?"],
+ word:["Photosynthesis","Gravity","Digestion"],
+ long:["Describe the water cycle with a diagram.","Explain the three states of matter with examples.","Describe the parts of a flower and their functions."],
+ essay:["Importance of Trees","Save Water","Our Environment"]};
+var URD={a:["'کتاب' کی جمع کیا ہے؟|کتاب خانہ|کتابیں|کتابچہ|کتابی","'اچھا' کا متضاد کیا ہے؟|عمدہ|نیک|برا|خوب","'پانی' کا مترادف کون سا ہے؟|ہوا|مٹی|آب|آگ","'بچے' کا واحد کیا ہے؟|بچی|بچو|بچہ|بچیاں","سورج کب نکلتا ہے؟|رات|صبح|دوپہر|شام"],
+ blank:["میرا نام ______ ہے۔","ہم سب ______ میں پڑھتے ہیں۔","ہمارا ملک ______ ہے۔"],
+ tf:["اردو پاکستان کی قومی زبان ہے۔","سورج رات کو نکلتا ہے۔","علامہ اقبال ایک شاعر تھے۔"],
+ match:["اچھا|برا","روشنی|اندھیرا","کتاب|کتابیں"],
+ short:["'استاد' کا مترادف لکھیں۔","اپنے اسکول کے بارے میں دو جملے لکھیں۔","اسم کی تعریف لکھیں۔"],
+ word:["اسکول","کتاب","دریا"],
+ long:["اپنے پسندیدہ کھیل کے بارے میں ایک مضمون لکھیں۔","اپنے دوست کو عید کی دعوت دیتے ہوئے ایک خط لکھیں۔"],
+ essay:["میرا پسندیدہ شاعر","میرا وطن","ہمارا اسکول"]};
+
+/* ---- bigger bank: more questions for every kind ---- */
+EN.a.push("Plural of 'man'?|mans|men|mens|manes","Which word is an adjective?|run|quickly|beautiful|table","Which is a pronoun?|he|book|run|school","Past tense of 'go'?|goes|going|went|gone","Which word is a preposition?|under|quickly|happy|tree");
+EN.blank.push("The sun ______ in the east.","Ali ______ his homework every day.","There ______ three apples on the table.","My sister ______ a doctor.","We ______ to the park last Sunday.");
+EN.tf.push("Water boils at 100 degrees Celsius.","Dogs can fly.","The word 'quickly' is a noun.","Lahore is the capital of Pakistan.","A sentence always starts with a capital letter.");
+EN.match.push("Big|Small","Hot|Cold","Brother|Sister","Day|Night");
+EN.short.push("Write the past tense of 'eat'.","Name three animals that live in water.","What is a synonym of 'happy'?","Write the plural of 'box'.","Write two uses of water.");
+EN.word.push("Garden","Pencil","Doctor","Mountain","River");
+EN.long.push("Write a paragraph about your favourite animal.","Write a letter to your teacher asking for a holiday.","Describe your house in detail.","Write a story about a lost dog.");
+EN.essay.push("My Favourite Game","My Village","A Rainy Day","My Teacher");
+SCI.a.push("Which part of the plant absorbs water?|Leaf|Root|Flower|Stem","What is the centre of our solar system?|Moon|Sun|Earth|Mars","Which animal is a mammal?|Frog|Snake|Whale|Lizard","How many bones does an adult human have approximately?|106|206|306|56");
+SCI.blank.push("Water is a ______ compound.","Our body needs ______ to breathe.","The ______ gives us light during the day.","Magnets attract objects made of ______.");
+SCI.tf.push("Plants need sunlight to make food.","Sound travels faster in air than in water.","The Moon is a planet.","Sugar dissolves in water.","Bees are insects.");
+SCI.match.push("Lungs|Breathing","Stomach|Digestion","Kidney|Cleaning blood","Heart|Pumping blood");
+SCI.short.push("What is evaporation?","Name two sources of energy.","Why do leaves turn green?","What is the job of the kidneys?");
+SCI.word.push("Evaporation","Magnet","Skeleton","Habitat");
+SCI.long.push("Explain how a plant makes its food.","Describe the human digestive system.","Explain the uses of electricity in daily life.");
+SCI.essay.push("Clean Air, Healthy Life","Renewable Energy","Our Solar System");
+URD.a.push("'درخت' کی جمع کیا ہے؟|درختان|درخت|درختوں|درختیں","'خوش' کا متضاد کون سا ہے؟|غم|خوشی|اداس|ہنسی","'آسمان' کا مترادف کون سا ہے؟|زمین|فلک|دریا|پہاڑ","'بڑا' کا متضاد کیا ہے؟|چھوٹا|اونچا|لمبا|موٹا","'شیر' کیا ہے؟|جانور|پرندہ|مچھلی|پھل");
+URD.blank.push("ہم ______ کو پانی دیتے ہیں۔","ہمارا قومی پھول ______ ہے۔","بچے ______ میں پڑھتے ہیں۔","سورج ______ سے طلوع ہوتا ہے۔");
+URD.tf.push("پاکستان کا دارالحکومت اسلام آباد ہے۔","کوا ایک سمندری جانور ہے۔","ہمیں روزانہ صاف پانی پینا چاہیے۔","پرندے آسمان میں اڑتے ہیں۔","چاند زمین کے گرد گھومتا ہے۔");
+URD.match.push("کتاب|علم کا ذریعہ","قلم|لکھنے کا آلہ","سورج|روشنی دینے والا","باغ|پھولوں کی جگہ");
+URD.short.push("'پھول' کی جمع لکھیں۔","اسم کی دو اقسام لکھیں۔","'مضبوط' کا متضاد لکھیں۔","اپنے گھر کے دو افراد کے نام لکھیں۔");
+URD.word.push("درخت","پرندہ","سمندر","کھیل");
+URD.long.push("اپنے پسندیدہ شہر کے بارے میں ایک مضمون لکھیں۔","اپنے استاد کو چھٹی کی درخواست لکھیں۔","اپنے گاؤں کی زندگی بیان کریں۔");
+URD.essay.push("میری پسندیدہ کتاب","میرا گاؤں","صبح کی سیر");
+
+/* ---- class levels: P = Nursery to class 3, M = class 4 to 6 (base set), S = class 7 to 10 ---- */
+var TIERS={
+EN:{P:{a:["Which is a fruit?|table|pen|apple|chair","Opposite of 'up'?|sky|tall|down|red","Which animal says 'moo'?|dog|cat|cow|hen","Colour of the sky?|green|red|blue|black"],
+ blank:["I have a ______ bag.","The cat is ______ the table.","We eat with a ______."],
+ tf:["A cat says 'moo'.","The sun is hot.","Apples are fruits."],
+ match:["Dog|Animal","Sun|Gives light","Book|Something to read"],
+ short:["Name three colours.","Write the name of your school.","Name two fruits you like."],
+ word:["Cat","Ball","Sun"],
+ long:["Write five sentences about your family.","Write a short paragraph about your favourite toy."],
+ essay:["My Family","My Pet"]},
+ S:{a:["If I ___ rich, I would travel.|am|be|was|were","Ali wrote the letter.|Ali is writing.|The letter was written by Ali.|Ali writes.","Synonym of 'benevolent'?|cruel|angry|kind|lazy","Identify the adverb in: 'He ran quickly.'|He|ran|quickly|he"],
+ blank:["Had I known, I ______ have helped.","The report must be ______ by Monday.","Neither of the boys ______ present."],
+ tf:["A gerund is a verb form that acts as a noun.","'Who' is always an object pronoun.","A complex sentence has two independent clauses."],
+ match:["Benevolent|Kind","Diligent|Hardworking","Candid|Honest"],
+ short:["Change into indirect speech: He said, 'I am ill.'","What is a simile? Give one example.","Define a metaphor with an example."],
+ word:["Ambiguous","Sincere","Eloquent"],
+ long:["Write an article for a school magazine on the importance of sports.","Write a formal letter to the principal requesting a change in the timetable."],
+ essay:["Technology and Society","Youth and Responsibility"]}},
+SCI:{P:{a:["Stone|Chair|Water|Tree","We see with our ______?|ears|nose|eyes|hands","Which is a source of light?|Table|Book|Sun|Moon","Which season is the coldest?|Summer|Spring|Autumn|Winter"],
+ blank:["Plants need ______ and water to grow.","We breathe with our ______.","Fish live in ______."],
+ tf:["Plants are living things.","Stones can grow.","We need air to breathe."],
+ match:["Eye|Seeing","Ear|Hearing","Nose|Smelling"],
+ short:["Name two parts of a plant.","What do we get from cows?","Name three animals that live on land."],
+ word:["Plant","Water","Animal"],
+ long:["Describe the parts of a plant.","Explain why we should save water."],
+ essay:["Our Trees","Keeping Clean"]},
+ S:{a:["Which organ filters blood?|Heart|Kidney|Lungs|Skin","SI unit of force?|Joule|Newton|Watt|Pascal","Chemical formula of water?|CO2|H2O|O2|NaCl","Which particle has a negative charge?|Proton|Neutron|Atom|Electron"],
+ blank:["Acids turn blue litmus ______.","The unit of electric current is the ______.","Photosynthesis takes place in the ______."],
+ tf:["Ionic bonds involve sharing of electrons.","Velocity is a scalar quantity.","Mitochondria are called the powerhouse of the cell."],
+ match:["Ohm|Resistance","Newton|Force","Pascal|Pressure"],
+ short:["Define osmosis.","State Newton's first law of motion.","What is a covalent bond?"],
+ word:["Osmosis","Inertia","Catalyst"],
+ long:["Explain the process of respiration in humans.","Describe the structure of an atom with a labelled diagram."],
+ essay:["Climate Change","Genetic Engineering"]}},
+URD:{P:{a:["بلی کیا کرتی ہے؟|بولتی ہے|میاؤں کرتی ہے|اڑتی ہے|تیرتی ہے","'آم' کیا ہے؟|جانور|پرندہ|پھل|سبزی","'سیب' کا رنگ کیا ہے؟|نیلا|کالا|لال|ہرا","'چاند' کب نظر آتا ہے؟|دن|رات|صبح|شام"],
+ blank:["میری بہن ______ پڑھتی ہے۔","آسمان ______ ہے۔","ہم ______ سے پانی پیتے ہیں۔"],
+ tf:["سیب ایک پھل ہے۔","شیر ایک پالتو جانور ہے۔","سورج گرم ہوتا ہے۔"],
+ match:["بلی|میاؤں کرتی ہے","کتا|بھونکتا ہے","مچھلی|پانی میں رہتی ہے"],
+ short:["اپنے گھر کے دو افراد کے نام لکھیں۔","'آم' کی جمع لکھیں۔","اپنا پسندیدہ کھیل لکھیں۔"],
+ word:["آم","بلی","کتاب"],
+ long:["اپنے گھر کے بارے میں پانچ جملے لکھیں۔","اپنی پسندیدہ سبزی کے بارے میں لکھیں۔"],
+ essay:["میرا خاندان","میرا پسندیدہ جانور"]},
+ S:{a:["'تحمل' کا مترادف کون سا ہے؟|غصہ|جلد بازی|برداشت|بے صبری","'امید' کا متضاد کیا ہے؟|آس|خوشی|ہمت|یاس","مرکب لفظ کون سا ہے؟|کتاب|قلم|کتاب خانہ|پانی","علامہ اقبال کی مشہور کتاب کون سی ہے؟|گلستاں|بوستاں|بانگ درا|شاہنامہ"],
+ blank:["مرزا غالب ایک بڑے ______ تھے۔","قائداعظم ______ کے بانی تھے۔","تحریر میں ______ کا استعمال ضروری ہے۔"],
+ tf:["مولانا حالی نے مقدمہ شعر و شاعری لکھا۔","'اور' حرف عطف ہے۔","اردو کا رسم الخط عربی سے ملتا جلتا ہے۔"],
+ match:["اسم|کسی شے کا نام","فعل|کام کا بیان","حرف جار|تعلق ظاہر کرنے والا لفظ"],
+ short:["فعل کی تعریف لکھیں۔","علامہ اقبال کی دو تصانیف لکھیں۔","محاورے اور ضرب المثل میں فرق لکھیں۔"],
+ word:["تحمل","مشاہدہ","ذخیرہ"],
+ long:["ایک خط لکھیں جس میں آپ اپنے اسکول کی لائبریری کے لیے کتابیں مانگیں۔","بچوں کے لیے مطالعے کی اہمیت پر مضمون لکھیں۔"],
+ essay:["علم کی اہمیت","ہماری زبان اردو"]}}
+};
+function mathSet(cls){var lo=cls<=2?10:cls<=5?2:12,hi=cls<=2?90:cls<=5?12:99,out={a:[],blank:[],tf:[],match:[],short:[],word:[],long:[],essay:[]};
+ for(var i=0;i<12;i++){var a=lo+((cls*7+i*13)%(hi-lo)),b=lo+((cls*5+i*11)%(hi-lo));if(cls>=3&&cls<=5){a=2+((cls+i)%11);b=2+((cls*3+i*5)%9)}
+  var sum=a+b,dif=Math.max(a,b)-Math.min(a,b),pr=a*b;
+  var opts=[sum,sum+1,sum+10,sum-1].map(String),rot=i%4,mcq=opts.slice(rot).concat(opts.slice(0,rot));
+  out.a.push(a+" + "+b+" = ?|"+mcq.join("|"));
+  out.tf.push("Is "+a+" + "+b+" = "+sum+"?");
+  out.blank.push(a+" + ______ = "+sum);
+  out.match.push(a+" + "+b+"|"+sum);
+  out.short.push("A shopkeeper has "+a+" apples and sells "+b+". How many are left?");
+  out.word.push(["Sum","Difference","Product","Quotient"][i%4]);
+  out.long.push("Solve and show every step: "+Math.max(a,b)+" - "+Math.min(a,b)+" = ?");
+  out.essay.push("My Favourite Number "+sum);
+ }
+ out.a.push("What is "+(cls>=3?"5 × 6":"2 + 2")+"?|"+(cls>=3?"30|11|25|36":"4|3|5|6"));
+ return out;}
+function sampleBankFor(cls,subj){var s=String(subj||"").toLowerCase(),set=null;
+ var sub=/english/.test(s)?"EN":/science/.test(s)?"SCI":/urdu|اردو/.test(s)?"URD":null;var base=sub==="EN"?EN:sub==="SCI"?SCI:sub==="URD"?URD:null;
+ if(/math/.test(s))set=mathSet(cls);else if(base){var tier=cls<=3?"P":cls<=6?"M":"S";set=tier==="M"?base:TIERS[sub][tier]}
+ if(!set)return [];var r=[];["a","b","c"].forEach(function(t){});
+ var map={a:["a","mcq"],b:[],c:[]};
+ function push(list,t){list.forEach(function(q){r.push({t:t,q:q})})}
+ push(set.a,"a");push(set.blank,"a");push(set.tf,"a");push(set.match,"a");
+ push(set.short,"b");push(set.word,"b");push(set.long,"c");push(set.essay,"c");
+ return r;}
+window.__sbf=sampleBankFor;
+window.loadSampleBank=function(){
+  if(!can("pp")){try{toast("Not allowed",2000)}catch(e){}return}
+  var s=$("pp_subj")&&$("pp_subj").value;var items=sampleBankFor(+cls,s);
+  if(!items.length){toast("No sample questions for this subject yet (English, Mathematics and Science are ready)",3500);return}
+  var k=cls+"|"+s;var cur=S.bank[k]||[];var have={};cur.forEach(function(x){have[x.t+"|"+x.q]=1});
+  var add=items.filter(function(x){return!have[x.t+"|"+x.q]});
+  S.bank[k]=cur.concat(add);commit();
+  try{toast(add.length+" sample questions added (all kinds)",3000)}catch(e){}
+  try{render()}catch(e){}
+};
 })();</script>
 </body>
 </html>
